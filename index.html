@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#020b1f;--navy:#071a3d;--blue:#0d4fb8;--logo:#1b2a6b;--cyan:#41c8ff;--ice:#bfeaff;--ink:#fff;--dim:#c8d7f0b0;--line:#7fc9ff2b;--card:#0b2456a6;--gold:#ffc93c}
+:root{--tzg:#1eb53a;--tzy:#fcd116;--tzk:#000;--tzb:#00a3dd;--bg:#020b1f;--navy:#071a3d;--blue:#0d4fb8;--logo:#1b2a6b;--cyan:#41c8ff;--ice:#bfeaff;--ink:#fff;--dim:#c8d7f0b0;--line:#7fc9ff2b;--card:#0b2456a6;--gold:#ffc93c}
 *{box-sizing:border-box;margin:0;min-width:0}
 [hidden]{display:none!important}
 html{background:var(--bg)}
@@ -31,6 +31,48 @@ button{cursor:pointer}
 </style>
 </head>
 <body>
+
+<!-- ============ INTRO VIDEO ============ -->
+<style>
+#intro{position:fixed;inset:0;z-index:60;background:#000;display:grid;place-items:center;transition:opacity .7s ease}
+#intro.out{opacity:0;pointer-events:none}
+#intro video{width:100%;height:100%;object-fit:cover;background:#000}
+@media (max-aspect-ratio:2/5),(min-aspect-ratio:21/9),(min-aspect-ratio:3/4) and (max-aspect-ratio:1/1){#intro video{object-fit:contain}}
+#introGo{position:absolute;left:50%;bottom:calc(16% + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:16px 28px;border-radius:99px;border:2px solid #fff3c4;background:linear-gradient(135deg,#fff3c4,#ffc93c 45%,#b8860b);color:#1a0d00;font:900 18px "Exo 2",sans-serif;box-shadow:0 0 34px #ffc93caa;white-space:nowrap}
+#introGo svg{width:22px;height:22px}
+#introSkip{position:absolute;top:calc(14px + env(safe-area-inset-top));inset-inline-end:14px;padding:9px 18px;border-radius:99px;border:1px solid #ffd36b99;background:#000b;color:#ffe9a8;font-weight:700;font-size:14px}
+</style>
+<div id="intro"><video id="introV" playsinline preload="auto"></video>
+  <button id="introGo" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span data-i="tapStart">Gusa kuanza</span></button>
+  <button id="introSkip" data-i="skip">Ruka</button></div>
+
+<!-- ============ SAA HAI (bango la saa + countdown) ============ -->
+<style>
+.clk{position:relative;container-type:inline-size;direction:ltr;width:100%;border-radius:12px;overflow:hidden;background:#060a1a;box-shadow:0 0 0 1px #2e3b7a,0 0 18px #4b3cff44}
+.clk>img{display:block;width:100%;height:auto}
+.clk span{position:absolute;display:flex;align-items:center;justify-content:center;white-space:nowrap;line-height:1;font-family:"Exo 2",Inter,sans-serif;color:#fff;text-align:center}
+.clk .c-lbl{left:11%;width:14.6%;top:8%;height:9%;font-size:max(1.25cqw,6px);font-weight:700;letter-spacing:.06em}
+.clk .c-time{left:10.4%;width:15.6%;top:17%;height:21%;font-size:3.6cqw;font-weight:900;letter-spacing:.02em;text-shadow:0 0 1cqw #41c8ff}
+.clk .c-hms{left:11%;width:14.6%;top:40%;height:9%;font-size:max(1cqw,5.5px);font-weight:600;color:#cfd8ea;letter-spacing:.12em}
+.clk .c-d1,.clk .c-d2{left:12.9%;width:14%;height:9%;justify-content:flex-start;font-size:1.2cqw;font-weight:800}
+.clk .c-d1{top:58%}.clk .c-d2{top:71%;color:#ffe08a}
+.clk .c-n,.clk .c-u{left:calc(29.25% + var(--x)*6.72%);width:5.9%}
+.clk .c-n{top:21%;height:17%;font-size:2.7cqw;font-weight:900;text-shadow:0 0 1cqw #41c8ffaa}
+.clk .c-u{top:39%;height:10%;font-size:max(1.05cqw,6px);font-weight:700;color:#e6eefc}
+.clk .c-before{left:41%;width:16.2%;top:55%;height:9.5%;font-size:1.25cqw;font-weight:700;letter-spacing:.14em;color:#e6eefc}
+.clk .c-target{left:35%;width:28%;top:65.5%;height:15.5%;font-size:2.9cqw;font-weight:900;letter-spacing:.02em;color:#ffd23f;text-shadow:0 0 1.2cqw #ffb30088}
+.clk .c-keep{left:70.5%;width:28.5%;top:1%;height:12%;font-size:1.5cqw;font-weight:900;color:#ffd23f;opacity:0}
+.topclk{max-width:860px;margin:0 auto 12px}
+body.vh-huduma .topclk{display:none}
+.lgclock{position:absolute;z-index:3;top:calc(14px + env(safe-area-inset-top));inset-inline-start:14px;display:grid;padding:7px 13px;border-radius:14px;border:1px solid #ffd36b66;background:#031437cc;backdrop-filter:blur(8px);text-align:start}
+.lgclock b{font:900 18px/1.1 "Exo 2",sans-serif;letter-spacing:.04em}
+.lgclock span{font-size:11px;color:#ffe08a;font-weight:600}
+.calx{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:4px;align-content:start}
+.calx h4{grid-column:1/-1;margin:4px 0 6px;font:800 20px "Exo 2",sans-serif;color:#00e5ff}
+.calx i{font-style:normal;color:#b79bff;font-size:13px;font-weight:600}
+.calx span{padding:3px 0;font-size:14px}
+.calx .on{background:#ff2bd6;border-radius:8px;font-weight:800;box-shadow:0 0 12px #ff2bd6aa}
+</style>
 
 <!-- ============ LUGHA (picker) ============ -->
 <style>
@@ -143,6 +185,7 @@ button{cursor:pointer}
 </style>
 <section id="login" aria-label="Triple A FM">
   <canvas id="gLogin"></canvas>
+  <div class="lgclock"><b data-clk="time">00:00:00</b><span data-clk="date"></span></div>
   <button class="langpill" data-lang-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg><span class="langName">Kiswahili</span> ▾</button>
   <div class="lg-in">
     <div class="lg-left">
@@ -211,15 +254,49 @@ main{max-width:1280px;margin:0 auto;padding:14px 16px 90px}
   </header>
 
   <main>
+  <div class="topclk" data-clockbox></div>
   <div class="led" data-led></div>
   <!-- ===== DASHBOARD ===== -->
   <style>
   .dash{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
   @media (min-width:900px){.dash{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}}
-  .hero{position:relative;border-radius:24px;overflow:hidden;background:radial-gradient(120% 90% at 50% 40%,#0a2f72,#020b1f 75%);border:1px solid var(--line);min-height:600px;display:flex;flex-direction:column;justify-content:flex-end}
-  @media (min-width:900px){.hero{position:sticky;top:84px;height:calc(100vh - 110px);min-height:560px;max-height:860px}}
-  .hero canvas{position:absolute;inset:0;width:100%;height:100%}
-  .hero-in{position:relative;padding:18px;display:grid;gap:12px;background:linear-gradient(transparent,#020b1fe6 38%)}
+  .hero{position:relative;border-radius:24px;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,#141a5a,#020b1f 75%);border:1px solid var(--line);display:flex;flex-direction:column}
+  @media (min-width:900px){.hero{position:sticky;top:84px}}
+  .hero-in{position:relative;padding:4px 18px 18px;display:grid;gap:10px}
+  /* simple recorder (picha + vitufe hai) */
+  .recx{position:relative;container-type:inline-size;direction:ltr;--lx:84.1%;--ly:7.9%;--lw:11.8%;--lh:7.3%;--bx:88.4%;--bw:7.4%;--bh:12.6%;--b1:26.5%;--b2:43%;--b3:59.5%;--ix:74.4%;--iy:80.7%;--iw:22.3%;--ih:10.8%;--mx:49.7%;--my:57.8%;--md:6.4%;--fs:1.35}
+  .recx img{display:block;width:100%;height:auto}
+  @media (max-width:640px){.recx{--lx:72.5%;--ly:8%;--lw:20.3%;--lh:7.1%;--bx:80.1%;--bw:12.7%;--bh:12.4%;--b1:26.4%;--b2:43%;--b3:59.6%;--ix:57.8%;--iy:77.6%;--iw:34.8%;--ih:11.7%;--mx:50%;--my:58.6%;--md:10.8%;--fs:2.4}.recx img{clip-path:inset(1.2% round 10.5%)}}
+  .recx>*:not(picture){position:absolute}
+  .rx-live{left:var(--lx);top:var(--ly);width:var(--lw);height:var(--lh);display:flex;align-items:center;justify-content:center;gap:.6cqw;border-radius:1.1cqw;border:.25cqw solid #ff4d6d;background:#2a0612cc;color:#ff6b81;font:900 calc(1.25cqw*min(var(--fs),1.8))/1 "Exo 2",sans-serif;letter-spacing:.04em;box-shadow:0 0 1.6cqw #ff3b5c88,inset 0 0 1cqw #ff3b5c55;white-space:nowrap;overflow:hidden;opacity:.55}
+  .rx-live i{width:1cqw;height:1cqw;border-radius:50%;background:#ff3b5c;box-shadow:0 0 0 .35cqw #ff3b5c44;flex:none}
+  .on .rx-live{opacity:1;color:#fff}
+  .on .rx-live i{animation:pulse 1.4s infinite;background:#fff}
+  .rx-box{left:var(--bx);width:var(--bw);height:var(--bh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5cqw;border-radius:1.3cqw;border:.2cqw solid #7fb4ff77;background:#0d1840b8;backdrop-filter:blur(4px);color:#dfe9ff;box-shadow:0 0 1.4cqw #41c8ff33;padding:.3cqw}
+  .rx-box b{font:800 calc(.85cqw*var(--fs))/1.05 "Exo 2",sans-serif;letter-spacing:.03em;text-align:center;white-space:normal}
+  .rx-box em{font:800 calc(.8cqw*var(--fs))/1 Inter,sans-serif;font-style:normal;color:#ffd36b;min-height:1em}
+  .rx-box em:empty{display:none}
+  .rx-box svg{width:calc(2.6cqw*var(--fs));height:calc(2.6cqw*var(--fs))}
+  .rx-rec{top:var(--b1)}.rx-sleep{top:var(--b2)}.rx-vol{top:var(--b3);gap:.3cqw}
+  .rx-dot{width:calc(2.3cqw*var(--fs));height:calc(2.3cqw*var(--fs));border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a8a,#e0102c);box-shadow:0 0 0 .35cqw #ffffff22,0 0 1.2cqw #ff2a45}
+  .rx-rec.on{border-color:#ff3b5c;background:#3a0010d0;animation:recGlow 1.4s ease-in-out infinite}
+  .rx-rec.on .rx-dot{border-radius:22%;animation:blink 1s steps(2) infinite}
+  .rx-sleep.act{border-color:#41c8ff;background:#06305ad0}
+  .rx-vol button{background:none;border:0;color:#dfe9ff;padding:0;display:grid;place-items:center}
+  .rx-pm{display:flex;align-items:center;gap:.4cqw;font:900 calc(1.4cqw*var(--fs))/1 "Exo 2",sans-serif}
+  .rx-pm button{font:900 calc(1.5cqw*var(--fs))/1 "Exo 2",sans-serif;padding:0 .4cqw}
+  .rx-vb{display:block;width:70%;height:.45cqw;border-radius:9px;background:#ffffff22;overflow:hidden}
+  .rx-vb i{display:block;height:100%;background:linear-gradient(90deg,#41c8ff,#b388ff)}
+  .rx-mic{left:var(--mx);top:var(--my);width:var(--md);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:.3cqw solid #7fe6ffaa;background:radial-gradient(circle,#0b1e3acc,#050c1ccc);color:#7fe6ff;display:grid;place-items:center;box-shadow:0 0 2cqw #41c8ff88}
+  .rx-mic svg{width:46%;height:46%}
+  .on .rx-mic{color:#fff;box-shadow:0 0 2.6cqw #41c8ffcc,0 0 0 .6cqw #41c8ff33}
+  .rx-info{left:var(--ix);top:var(--iy);width:var(--iw);height:var(--ih);display:flex;flex-direction:column;justify-content:center;padding:0 1.2cqw;border-radius:1.2cqw;border:.2cqw solid #7fb4ff66;background:#0a1430c8;backdrop-filter:blur(4px);box-shadow:inset .5cqw 0 0 -.2cqw #41c8ff,0 0 1.5cqw #b388ff44;overflow:hidden}
+  .rx-info b{font:700 calc(1.3cqw*min(var(--fs),2))/1.15 Inter,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rx-info span{font:800 calc(1.75cqw*min(var(--fs),1.9))/1.15 "Exo 2",sans-serif;color:#5fe0ff;white-space:nowrap}
+  [dir=rtl] .rx-info{text-align:right}[dir=rtl] .rx-info b{direction:rtl}
+  /* waves video inayocheza kwa sauti */
+  .wv{--lv:.15;height:clamp(64px,9vw,96px);border-radius:14px;overflow:hidden;background:#050722;box-shadow:inset 0 0 0 1px #ffffff14;margin-top:12px}
+  .wv video{display:block;width:100%;height:100%;object-fit:cover;transform:scaleY(calc(.2 + var(--lv)*1.05));opacity:calc(.38 + var(--lv)*.62);filter:brightness(calc(.75 + var(--lv)*.7)) saturate(1.2);transition:transform .09s linear,opacity .2s}
   .hero h3{font-size:clamp(22px,4vw,30px);font-weight:900;line-height:1.1}
   .hero .sub{color:var(--dim);font-size:14px}
   .ctrl{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
@@ -227,16 +304,15 @@ main{max-width:1280px;margin:0 auto;padding:14px 16px 90px}
   .play svg{width:32px;height:32px}
   .sm{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#ffffff10;display:grid;place-items:center}
   .sm svg{width:20px;height:20px}.sm.act{background:var(--cyan);color:#021}
-  .recb{position:relative}
+  .recb{position:relative;border:0;background:conic-gradient(var(--tzg) 0 25%,var(--tzy) 0 37%,var(--tzk) 0 63%,var(--tzy) 0 75%,var(--tzb) 0);padding:3px}
+  .recb svg{background:#020b1f;border-radius:50%;width:100%!important;height:100%!important;padding:9px}
   .recb.on{background:#ff3b3b;border-color:#ff3b3b;animation:recGlow 1.4s ease-in-out infinite}
   .recb.on svg circle:first-child{fill:#fff}
   .recb em{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;font:800 10px "Exo 2",sans-serif;font-style:normal;color:#ff8a8a;white-space:nowrap}
   @keyframes recGlow{50%{box-shadow:0 0 0 8px #ff3b3b33}}
   .vol{flex:1 1 140px;display:flex;align-items:center;gap:8px}
   input[type=range]{width:100%;accent-color:var(--cyan);height:30px}
-  .eq{display:flex;gap:3px;align-items:flex-end;height:26px}
-  .eq i{width:4px;height:3px;border-radius:2px;background:var(--gold);transition:height .12s}
-  .status{font-size:12px;color:var(--ice);min-height:18px}
+  .status{font-size:12px;color:var(--ice);min-height:18px;flex:1 1 140px}
   .side{display:grid;gap:16px}
   .side .ads{width:100%}
   .sec-h{display:flex;align-items:baseline;justify-content:space-between;margin:4px 2px 10px}
@@ -251,6 +327,27 @@ main{max-width:1280px;margin:0 auto;padding:14px 16px 90px}
   .tile b{font-size:14px;line-height:1.2}
   .tile small{font-size:11px;color:var(--dim)}
   .tile .ext{position:absolute;top:10px;inset-inline-end:10px;width:14px;height:14px;opacity:.55}
+  /* Rekodi zangu – rangi za bendera ya Tanzania */
+  .tile.tzf{border:2px solid var(--tzy);background:linear-gradient(135deg,var(--tzg) 0 36%,var(--tzy) 36% 41%,var(--tzk) 41% 59%,var(--tzy) 59% 64%,var(--tzb) 64% 100%);box-shadow:0 8px 22px #0007}
+  .tile.tzf .ti{background:#000;box-shadow:inset 0 0 0 2px var(--tzy)}
+  .tile.tzf .ti svg{color:var(--tzy)}
+  .tile.tzf b,.tile.tzf small{color:#fff;text-shadow:0 1px 3px #000,0 0 8px #000}
+  .tile.tzf small{font-weight:700}
+  /* Huduma zote – layout ya neon */
+  .f{border:2px solid transparent;border-radius:18px;background:linear-gradient(#080b1c,#080b1c) padding-box,linear-gradient(135deg,#00e5ff,#7b4dff,#ff2bd6) border-box;box-shadow:0 0 18px #4b3cff66;padding:12px}
+  .svc{display:grid;gap:10px}
+  .svc-h{width:100%;text-align:center;font:900 clamp(20px,3vw,30px)/1.1 "Exo 2",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#fff;padding:14px}
+  .svc-b{width:100%;display:flex;justify-content:space-around;align-items:center;font:800 16px "Exo 2",sans-serif;min-height:48px;color:#fff}
+  .svc-b span:first-child,.svc-b span:last-child{color:#ffd45a;text-shadow:0 0 10px #ffd45a}
+  .tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .t{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;color:#fff;padding:10px 6px;border-radius:14px;background:#111736;border:1px solid #2e3b7a;min-height:0;overflow:hidden;transition:border-color .15s,box-shadow .15s,transform .15s}
+  .t:hover,.t:focus-visible{border-color:#00e5ff;box-shadow:0 0 14px #00e5ff88;transform:translateY(-2px)}
+  .t .ic{width:min(100%,96px);aspect-ratio:1;border-radius:22%;object-fit:cover;display:block;box-shadow:0 6px 16px #0008}
+  .t .ics{display:grid;place-items:center;background:#0a1030;border:2px solid #ffd45a;color:#ffd45a}
+  .t .ics svg{width:52%;height:52%}
+  .t b{font-size:13.5px;line-height:1.15}
+  .t small{color:#9fdcff;font-size:11.5px;overflow-wrap:anywhere;line-height:1.2}
+  @media (max-width:480px){.tgrid{gap:7px}.t{padding:8px 4px}.t b{font-size:12px}.t small{font-size:10.5px}}
   .mapcard{border-radius:22px;border:1px solid var(--line);background:#031437cc;overflow:hidden}
   .mapcard canvas{display:block;width:100%;aspect-ratio:1.05}
   .mapcard .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-top:1px solid var(--line);font-size:13px}
@@ -262,26 +359,34 @@ main{max-width:1280px;margin:0 auto;padding:14px 16px 90px}
     <p class="offnote" id="offNote" data-i="offlineNote" hidden></p>
     <div class="dash">
       <div class="hero" id="hero">
-        <canvas id="gHero"></canvas>
+        <div class="recx" id="recx">
+          <picture><source media="(max-width:640px)" srcset="rec_sq.jpg"><img src="rec_wide.jpg" alt="Triple A FM 88.5"></picture>
+          <div class="rx-live" aria-live="polite"><i></i><span class="liveTxt">IMESIMAMA</span></div>
+          <button class="rx-box rx-rec" id="recBtn" data-ia="rec"><span class="rx-dot"></span><b data-i="recShort">REKODI</b><em id="recBtnT"></em></button>
+          <button class="rx-box rx-sleep" id="timerBtn" data-ia="sleepShort"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 2M5 4.5 3 6.5M19 4.5l2 2"/></svg><b data-i="sleepShort">SAA YA KULALA</b><em id="rxSleepT"></em></button>
+          <div class="rx-box rx-vol"><button id="volMute" data-ia="volShort"><svg viewBox="0 0 24 24" fill="currentColor" id="volIco"><path d="M4 9v6h4l5 5V4L8 9z"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+            <div class="rx-pm"><button id="volUp" aria-label="+">+</button><span>/</span><button id="volDn" aria-label="−">−</button></div><i class="rx-vb"><i id="volBar"></i></i></div>
+          <button class="rx-mic" data-toggle aria-label="Play/Pause"><svg viewBox="0 0 24 24" fill="currentColor" class="pico"><path d="M8 5v14l11-7z"/></svg></button>
+          <div class="rx-info"><b id="rxInfo1"></b><span>88.5 MHz Arusha</span></div>
+        </div>
         <div class="hero-in">
-          <div class="eq" id="eq"></div>
+          <div class="wv" id="wv"><video id="waves" muted loop playsinline preload="auto" src="waves.mp4"></video></div>
           <h3 data-i="slogan">RADIO INAYOSIKILIZWA ZAIDI</h3>
           <p class="sub" id="sub"></p>
           <div class="ctrl">
             <button class="play" data-toggle aria-label="Play/Pause"><svg viewBox="0 0 24 24" fill="currentColor" class="pico"><path d="M8 5v14l11-7z"/></svg></button>
-            <button class="sm recb" id="recBtn" data-ia="rec"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5" fill="#ff3b3b"/><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><em id="recBtnT"></em></button>
-            <button class="sm" id="timerBtn" aria-label="Sleep timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></button>
+            <input type="range" id="vol" min="0" max="1" step="0.01" value="1" aria-label="Volume" hidden>
             <button class="sm" id="shareBtn" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
-            <div class="vol"><svg width="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 5V4L8 9z"/></svg><input type="range" id="vol" min="0" max="1" step="0.01" value="1" aria-label="Volume"></div>
+            <div class="status" id="status"></div>
           </div>
-          <div class="status" id="status"></div>
         </div>
       </div>
       <div class="side">
         <div class="ads" data-ads="dash"></div>
-        <div>
-          <div class="sec-h"><h3 data-i="services">Huduma zote</h3><small data-i="tapOpen">Gusa kufungua</small></div>
-          <div class="tiles" id="tiles"></div>
+        <div class="svc">
+          <button class="f svc-h" data-go="huduma"><span data-i="services">Huduma zote</span></button>
+          <div class="f"><div class="tgrid" id="tiles"></div></div>
+          <button class="f svc-b" data-go="huduma"><span>✦</span><span data-i="openAll">Fungua zote</span><span>✦</span></button>
         </div>
         <div class="mapcard">
           <canvas id="mapMini"></canvas>
@@ -350,64 +455,158 @@ main{max-width:1280px;margin:0 auto;padding:14px 16px 90px}
     </div>
   </section>
 
+  <!-- ===== HUDUMA ZOTE (ukurasa kamili) ===== -->
+  <style>
+  .hwrap{display:grid;gap:12px}
+  .h-aside{display:grid;gap:12px;align-content:start}
+  .h-cal{display:flex;flex-direction:column;gap:10px}
+  .h-live{font:800 26px "Exo 2",sans-serif;letter-spacing:.15em;color:#ff3b5c;text-shadow:0 0 12px #ff3b5c;display:flex;align-items:center;gap:10px;opacity:.5}
+  .h-live i{width:14px;height:14px;border-radius:50%;background:#ff3b5c}
+  .on .h-live{opacity:1}.on .h-live i{animation:pulse 1.4s infinite}
+  .hbar{display:flex;gap:12px}.hbar>*{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;font:800 17px "Exo 2",sans-serif;color:#fff}
+  .hbar .st{color:#ffd45a;text-shadow:0 0 10px #ffd45a;font-size:22px}
+  #tilesAll .t .ic{width:min(100%,110px)}
+  @media (min-width:900px){.hwrap{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto 1fr auto}.hwrap>.svc-h{grid-column:1}.hwrap>.hg{grid-column:1}.h-aside{grid-column:2;grid-row:1/3}.hbar{grid-column:1/-1}}
+  </style>
+  <section class="view" id="v-huduma">
+    <button class="back" data-go="home"><span class="ar">←</span> <span data-i="home">Ukurasa mkuu</span></button>
+    <div class="hwrap">
+      <div class="f svc-h" style="cursor:default"><span data-i="services">Huduma zote</span></div>
+      <div class="f hg"><div class="tgrid" id="tilesAll"></div></div>
+      <aside class="h-aside">
+        <div data-clockbox></div>
+        <div class="f h-cal"><div class="calx" data-cal></div><div class="h-live"><i></i><span class="liveTxt">MUBASHARA</span></div></div>
+      </aside>
+      <div class="hbar"><div class="f st">✦</div><button class="f" data-toggle style="gap:10px"><svg viewBox="0 0 24 24" fill="currentColor" class="pico" style="width:20px;height:20px"><path d="M8 5v14l11-7z"/></svg><span class="liveTxt"></span></button><div class="f st">✦</div></div>
+    </div>
+  </section>
+
   <!-- ===== REKODI ZANGU ===== -->
   <style>
+  /* ===== Rekodi zangu: bendera ya Tanzania (kijani, njano, nyeusi, bluu) ===== */
+  #v-rekodi{position:relative}
+  .tzhead{position:relative;border-radius:22px;overflow:hidden;padding:20px 20px 22px;margin-bottom:16px;border:3px solid var(--tzy);
+    background:linear-gradient(160deg,var(--tzg) 0 34%,var(--tzy) 34% 39%,var(--tzk) 39% 61%,var(--tzy) 61% 66%,var(--tzb) 66% 100%);box-shadow:0 14px 40px #0009}
+  .tzhead .pageh,.tzhead .pagep{position:relative;color:#fff;text-shadow:0 2px 6px #000,0 0 14px #000;margin:0}
+  .tzhead .pagep{margin-top:6px;font-weight:600;max-width:62ch}
+  .tzhead .back{margin:0 0 12px;background:#000c;border-color:var(--tzy);color:var(--tzy)}
   .rgrid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
   @media (min-width:900px){.rgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:start}}
-  .rcard{border-radius:20px;border:1px solid var(--line);background:#031437cc;padding:16px;display:grid;gap:12px}
-  .rcard h3{font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px}
+  .rcard{border-radius:20px;padding:16px;display:grid;gap:12px;color:#fff;border:3px solid var(--tzy);box-shadow:0 10px 30px #0008}
+  .rcard.g{background:linear-gradient(160deg,#22c447,#0d7a26)}
+  .rcard.b{background:linear-gradient(160deg,#18b4ee,#00638a)}
+  .rcard.k{background:#050505;border-image:repeating-linear-gradient(135deg,var(--tzy) 0 14px,#000 14px 28px) 3}
+  .rcard h3{font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px;text-shadow:0 1px 4px #0008}
   .rrow{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
-  .rrow label{display:grid;gap:4px;font-size:12px;color:var(--dim);flex:1 1 140px}
-  .rrow select,.rrow input{width:100%;padding:11px 12px;border-radius:12px;border:1px solid #7fc9ff44;background:#020b1f;color:#fff;font-size:16px}
-  .bigrec{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px;border-radius:16px;border:0;font:800 17px "Exo 2",sans-serif;background:#ff3b3b;color:#fff;box-shadow:0 10px 30px #ff3b3b44}
-  .bigrec.on{background:#fff;color:#c4001a;animation:recGlow 1.4s ease-in-out infinite}
-  .bigrec i{width:16px;height:16px;border-radius:50%;background:currentColor}
-  .bigrec.on i{border-radius:3px}
-  .rstat{font-size:13px;color:var(--ice);min-height:18px}
+  .rrow label{display:grid;gap:4px;font-size:12px;font-weight:700;color:#fff;flex:1 1 140px}
+  .rrow select,.rrow input{width:100%;padding:11px 12px;border-radius:12px;border:2px solid #000;background:#fff;color:#000;font-size:16px;font-weight:600}
+  .bigrec{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px;border-radius:16px;border:3px solid #000;font:800 17px "Exo 2",sans-serif;background:var(--tzy);color:#000;box-shadow:0 8px 24px #0006}
+  .bigrec.on{background:#000;color:var(--tzy);border-color:var(--tzy);animation:recGlow 1.4s ease-in-out infinite}
+  .bigrec i{width:16px;height:16px;border-radius:50%;background:#e00}
+  .bigrec.on i{border-radius:3px;background:var(--tzy)}
+  .rstat{font-size:13px;color:#fff;min-height:18px;text-shadow:0 1px 3px #0008}
   .rstat b{font:800 22px "Exo 2",sans-serif;color:#fff;margin-inline-end:8px}
-  .schnote{font-size:13px;color:#ffe9a8;background:#ffc93c1a;border:1px solid #ffc93c55;border-radius:12px;padding:10px 12px}
+  .lwarn{font-size:12.5px;font-weight:600;color:#000;background:var(--tzy);border-radius:10px;padding:8px 10px}
+  .lwarn[hidden]{display:none}
+  .schnote{font-size:13px;font-weight:600;color:#000;background:var(--tzy);border-radius:12px;padding:10px 12px}
   .schnote[hidden]{display:none}
-  #recAudio{width:100%;height:44px}
+  .rcard .btn.sec{background:#000;border:2px solid var(--tzy);color:var(--tzy)}
+  #schCancel{background:#fff!important;color:#000;border:2px solid #000!important}
+  #recAudio{width:100%;height:44px;border-radius:99px;outline:2px solid var(--tzy)}
   .rlist{display:grid;gap:8px;list-style:none;padding:0}
-  .ritem{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:12px;border-radius:14px;background:#ffffff08;border:1px solid transparent}
-  .ritem.playing{border-color:#ffc93c;background:#ffc93c14}
-  .rplay{width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--logo);display:grid;place-items:center}
+  .ritem{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:12px;border-radius:14px;background:#111;border:2px solid #222;border-inline-start:6px solid var(--tzg)}
+  .ritem:nth-child(even){border-inline-start-color:var(--tzb)}
+  .ritem.playing{border-color:var(--tzy);background:#1a1600}
+  .rplay{width:46px;height:46px;border-radius:50%;border:2px solid #000;background:var(--tzy);color:#000;display:grid;place-items:center;box-shadow:0 0 0 2px var(--tzy)}
   .rplay svg{width:20px;height:20px}
-  .ritem b{display:block;font-size:14px;overflow-wrap:anywhere}
-  .ritem small{display:block;font-size:12px;color:var(--dim)}
+  .ritem b{display:block;font-size:14px;overflow-wrap:anywhere;color:#fff}
+  .ritem small{display:block;font-size:12px;color:#cfcfcf}
   .ritem .ra{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-  .ritem .ra button,.ritem .ra a{font-size:12px;font-weight:700;padding:6px 10px;border-radius:99px;border:1px solid var(--line);background:#ffffff0d;color:#fff}
-  .ritem .ra .x{border-color:#ff6b6b77;color:#ffb3b3}
-  .ritem input{width:100%;padding:8px 10px;border-radius:10px;border:1px solid #41c8ff77;background:#020b1f;color:#fff;font-size:16px}
-  .rempty{padding:22px;text-align:center;color:var(--dim);border:1px dashed var(--line);border-radius:14px}
-  .rfoot{font-size:12px;color:var(--dim)}
+  .ritem .ra button,.ritem .ra a{font-size:12px;font-weight:700;padding:6px 10px;border-radius:99px;border:1px solid #444;background:#1d1d1d;color:#fff}
+  .ritem .ra [data-dl]{background:var(--tzg);border-color:var(--tzg)}
+  .ritem .ra [data-rn]{background:var(--tzb);border-color:var(--tzb)}
+  .ritem .ra .x{border-color:#ff6b6b;color:#ffb3b3}
+  .ritem input{width:100%;padding:8px 10px;border-radius:10px;border:2px solid var(--tzy);background:#000;color:#fff;font-size:16px}
+  .rempty{padding:22px;text-align:center;color:#ddd;border:2px dashed var(--tzy);border-radius:14px}
+  .rfoot{font-size:12px;color:#cfcfcf}
+  @media (min-width:900px){#v-rekodi .rgrid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+  /* Live Voice Recorder (layout mpya) */
+  .lvr{border-radius:28px;background:#22303a;padding:clamp(16px,3vw,34px);display:grid;gap:clamp(14px,2vw,22px);margin-bottom:16px;box-shadow:0 18px 50px #0009;border:3px solid var(--tzy);font-family:"Barlow","Exo 2",Inter,sans-serif}
+  .lvr-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .lvr-h h3{font:700 clamp(20px,2.6vw,30px) "Exo 2",sans-serif;color:#f3f6f8}
+  .lvr-st{display:flex;align-items:center;gap:8px;font-size:clamp(14px,1.6vw,19px);color:#8fe3d4}
+  .lvr-st i{width:12px;height:12px;border-radius:50%;background:#8fe3d4}
+  .lvr-st.on{color:#ff8a7a}.lvr-st.on i{background:#ff5a47;animation:blink 1s steps(2) infinite}
+  .lvr-d{background:#0c151b;border-radius:16px;padding:clamp(14px,2.4vw,32px);display:grid;gap:12px}
+  .lvr-top{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap}
+  .lvr-d small,.lvr-i small{display:block;color:#9fb2bd;font-size:clamp(12px,1.2vw,15px)}
+  .lvr-len b{display:block;font:800 clamp(42px,7.4vw,84px)/1 "Exo 2",sans-serif;color:#f3f6f8;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+  .lvr-se{display:flex;gap:clamp(18px,4vw,56px)}
+  .lvr-se b{display:block;font:500 clamp(18px,2.2vw,28px) "Exo 2",sans-serif;color:#f3f6f8;font-variant-numeric:tabular-nums}
+  #lvrWave{width:100%;height:clamp(90px,13vw,160px);display:block;cursor:pointer}
+  .lvr-i{display:grid;grid-template-columns:1.2fr .8fr .6fr;gap:16px}
+  .lvr-i>div{border-top:2px solid #4b5c66;padding-top:10px;min-width:0}
+  .lvr-i b{display:block;font:500 clamp(15px,1.8vw,22px) "Exo 2",sans-serif;color:#f3f6f8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lvr-opt label{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#c9d6dd;font-size:14px;font-weight:600}
+  .lvr-opt select{padding:10px 12px;border-radius:12px;border:2px solid #4b5c66;background:#0c151b;color:#fff;font-size:16px}
+  .lvr-opt .lwarn{margin-top:8px}
+  .lvr-b{display:grid;grid-template-columns:1.3fr 1.3fr 1fr 1fr 1fr;gap:clamp(8px,1.2vw,16px)}
+  .lb{min-height:clamp(52px,6vw,88px);border-radius:14px;border:2px solid #4f646f;background:transparent;color:#f3f6f8;font:700 clamp(14px,1.6vw,20px) "Exo 2",sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 10px}
+  .lb svg{width:1.1em;height:1.1em}
+  .lb.rec{background:#c8302a;border-color:#c8302a;color:#fff}
+  .lb.rec i{width:.55em;height:.55em;border-radius:50%;background:#fff}
+  .lb.rec.on{background:#000;border-color:#ff5a47;animation:recGlow 1.4s ease-in-out infinite}.lb.rec.on i{border-radius:2px;background:#ff5a47}
+  .lb.pl{background:#8fe3d4;border-color:#8fe3d4;color:#0c151b}
+  .lb.del{border-color:#e9806e;color:#f5a497}
+  .lb:disabled{opacity:.4}
+  .lvr-ren{display:flex;gap:10px}.lvr-ren input{flex:1;padding:12px 14px;border-radius:12px;border:2px solid #8fe3d4;background:#0c151b;color:#fff;font-size:16px}
+  .lvr .rstat{color:#dfe9ef}
+  @media (max-width:700px){.lvr-b{grid-template-columns:1fr 1fr}.lvr-b .rec,.lvr-b .pl{grid-column:span 1}.lvr-b .del{grid-column:span 2}.lvr-i{grid-template-columns:1fr 1fr}.lvr-i>div:first-child{grid-column:1/-1}}
+  .ritem{cursor:pointer}.ritem.sel{border-color:var(--tzy);background:#1a1600}
   </style>
   <section class="view" id="v-rekodi">
-    <button class="back" data-go="home"><span class="ar">←</span> <span data-i="home">Ukurasa mkuu</span></button>
-    <h2 class="pageh" data-i="myRecs">Rekodi zangu</h2>
-    <p class="pagep" data-i="recsIntro"></p>
-    <div class="rgrid">
-      <div style="display:grid;gap:16px">
-        <div class="rcard">
-          <h3>⏺ <span data-i="rec">Rekodi</span></h3>
-          <div class="rrow"><label><span data-i="recFor"></span><select id="recLen"></select></label></div>
-          <button class="bigrec" id="bigRec"><i></i><span id="bigRecT"></span></button>
-          <div class="rstat" id="recStat"></div>
+    <div class="tzhead">
+      <button class="back" data-go="home"><span class="ar">←</span> <span data-i="home">Ukurasa mkuu</span></button>
+      <h2 class="pageh" data-i="myRecs">Rekodi zangu</h2>
+      <p class="pagep" data-i="recsIntro"></p>
+    </div>
+    <div class="lvr">
+      <div class="lvr-h"><h3 data-i="lvrTitle">Kinasa Sauti Mubashara</h3><span class="lvr-st" id="lvrSt"><i></i><span></span></span></div>
+      <div class="lvr-d">
+        <div class="lvr-top">
+          <div class="lvr-len"><small data-i="recLength"></small><b id="lvrLen">00:00:00</b></div>
+          <div class="lvr-se"><div><small data-i="startedAt"></small><b id="lvrS">--:--:--</b></div><div><small data-i="endedAt"></small><b id="lvrE">--:--:--</b></div></div>
         </div>
-        <div class="rcard">
-          <h3>🕒 <span data-i="schedule">Rekodi kwa ratiba</span></h3>
-          <div class="rrow">
-            <label><span data-i="schStart"></span><input type="time" id="schTime"></label>
-            <label><span data-i="recFor"></span><select id="schLen"></select></label>
-          </div>
-          <div class="rrow"><button class="btn sec" id="schSet" style="flex:1" data-i="schSet"></button><button class="btn" id="schCancel" style="flex:1;border:1px solid var(--line);background:#ffffff0d" data-i="schCancel" hidden></button></div>
-          <p class="schnote" id="schNote" hidden></p>
-        </div>
+        <canvas id="lvrWave" aria-label="waveform"></canvas>
       </div>
-      <div class="rcard">
-        <audio id="recAudio" controls preload="metadata"></audio>
+      <div class="lvr-i"><div><small data-i="recFrom"></small><b id="lvrFrom"></b></div><div><small data-i="recDate"></small><b id="lvrDate">–</b></div><div><small data-i="fileSize"></small><b id="lvrSize">–</b></div></div>
+      <div class="lvr-opt"><label><span data-i="recFor"></span><select id="recLen"></select></label><p class="lwarn" id="recWarn" hidden></p></div>
+      <div class="lvr-b">
+        <button class="lb rec" id="bigRec"><i></i><span id="bigRecT"></span></button>
+        <button class="lb pl" id="lvrPlay"><svg viewBox="0 0 24 24" fill="currentColor" id="lvrPlayI"><path d="M8 5v14l11-7z"/></svg><span id="lvrPlayT"></span></button>
+        <button class="lb" id="lvrRen" data-i="rename"></button>
+        <button class="lb" id="lvrDl" data-i="download"></button>
+        <button class="lb del" id="lvrDel"></button>
+      </div>
+      <div class="lvr-ren" id="lvrRenBox" hidden><input id="renIn" maxlength="80"><button class="lb pl" id="lvrRenSave" data-i="save"></button></div>
+      <div class="rstat" id="recStat"></div>
+      <audio id="recAudio" preload="metadata"></audio>
+    </div>
+    <div class="rgrid">
+      <div class="rcard k">
+        <h3>🎧 <span data-i="savedRecs"></span></h3>
         <ul class="rlist" id="rlist"></ul>
         <p class="rfoot"><span id="storeInfo"></span> <span id="puse" data-i="personalUse"></span></p>
+      </div>
+      <div class="rcard b">
+        <h3>🕒 <span data-i="schedule">Rekodi kwa ratiba</span></h3>
+        <div class="rrow">
+          <label><span data-i="schStart"></span><input type="time" id="schTime"></label>
+          <label><span data-i="recFor"></span><select id="schLen"></select></label>
+        </div>
+        <div class="rrow"><button class="btn sec" id="schSet" style="flex:1" data-i="schSet"></button><button class="btn" id="schCancel" style="flex:1;border:1px solid var(--line);background:#ffffff0d" data-i="schCancel" hidden></button></div>
+        <p class="lwarn" id="schWarn" hidden></p>
+        <p class="schnote" id="schNote" hidden></p>
       </div>
     </div>
   </section>
@@ -556,7 +755,7 @@ const TR = {
  schStart:["Anza saa","Start at","Début à","ابدأ الساعة","Начать в","开始时间","Começar às","Empezar a las"],
  schSet:["Weka ratiba","Set schedule","Programmer","اضبط الموعد","Запланировать","设置定时","Agendar","Programar"],
  schCancel:["Futa ratiba","Cancel schedule","Annuler","إلغاء الموعد","Отменить","取消定时","Cancelar agendamento","Cancelar programación"],
- schPending:["Itaanza kurekodi {d} saa {t} kwa dakika {m}. Acha app ikiwa wazi.","Will record {d} at {t} for {m} min. Keep the app open.","Enregistrera {d} à {t} pendant {m} min. Gardez l'appli ouverte.","سيبدأ التسجيل {d} الساعة {t} لمدة {m} دقيقة. أبقِ التطبيق مفتوحًا.","Запись {d} в {t} на {m} мин. Не закрывайте приложение.","将于{d} {t} 录音 {m} 分钟。请保持应用打开。","Vai gravar {d} às {t} por {m} min. Mantenha o app aberto.","Grabará {d} a las {t} durante {m} min. Mantén la app abierta."],
+ schPending:["Itaanza kurekodi {d} saa {t} kwa {m}. Acha app ikiwa wazi.","Will record {d} at {t} for {m}. Keep the app open.","Enregistrera {d} à {t} pendant {m}. Gardez l'appli ouverte.","سيبدأ التسجيل {d} الساعة {t} لمدة {m}. أبقِ التطبيق مفتوحًا.","Запись {d} в {t} на {m}. Не закрывайте приложение.","将于{d} {t} 录音 {m}。请保持应用打开。","Vai gravar {d} às {t} por {m}. Mantenha o app aberto.","Grabará {d} a las {t} durante {m}. Mantén la app abierta."],
  today:["leo","today","aujourd'hui","اليوم","сегодня","今天","hoje","hoy"],
  tomorrow:["kesho","tomorrow","demain","غدًا","завтра","明天","amanhã","mañana"],
  noRecs:["Bado huna rekodi. Bonyeza ⏺ Rekodi sasa.","No recordings yet. Press ⏺ Record now.","Aucun enregistrement. Appuyez sur ⏺ Enregistrer.","لا توجد تسجيلات بعد. اضغط ⏺ سجّل الآن.","Записей пока нет. Нажмите ⏺ Записать сейчас.","还没有录音。点击 ⏺ 立即录音。","Ainda sem gravações. Toque em ⏺ Gravar agora.","Aún no hay grabaciones. Pulsa ⏺ Grabar ahora."],
@@ -576,6 +775,7 @@ const TR = {
  recLost:["Mtandao umekatika – rekodi imehifadhiwa hadi hapo.","Connection lost – recording saved up to this point.","Connexion perdue – enregistrement sauvegardé jusqu'ici.","انقطع الاتصال – حُفظ التسجيل حتى هذه النقطة.","Связь потеряна – запись сохранена до этого момента.","连接中断 – 已保存到此处的录音。","Conexão perdida – gravação salva até aqui.","Conexión perdida – grabación guardada hasta aquí."],
  offlineNote:["Huna mtandao sasa – bado unaweza kusikiliza rekodi zako.","You're offline – you can still play your recordings.","Vous êtes hors ligne – vos enregistrements restent disponibles.","أنت غير متصل – لا يزال بإمكانك تشغيل تسجيلاتك.","Нет сети – ваши записи всё ещё доступны.","当前离线 – 仍可播放您的录音。","Você está offline – ainda pode ouvir suas gravações.","Sin conexión – aún puedes escuchar tus grabaciones."],
  recCount:["rekodi {n}","{n} recordings","{n} enregistrements","{n} تسجيلات","записей: {n}","{n} 个录音","{n} gravações","{n} grabaciones"],
+ longWarn:["Rekodi ndefu: takribani {s} kwa {h}. Hakikisha kifaa kina nafasi, chaji ya kutosha na app iko wazi.","Long recording: about {s} for {h}. Make sure the device has space, enough battery and the app stays open.","Enregistrement long : environ {s} pour {h}. Vérifiez l'espace, la batterie et gardez l'appli ouverte.","تسجيل طويل: حوالي {s} لمدة {h}. تأكد من وجود مساحة وشحن كافٍ وإبقاء التطبيق مفتوحًا.","Долгая запись: около {s} за {h}. Проверьте место, заряд и не закрывайте приложение.","长时间录音：{h} 约 {s}。请确保设备空间、电量充足并保持应用打开。","Gravação longa: cerca de {s} para {h}. Verifique espaço, bateria e mantenha o app aberto.","Grabación larga: unos {s} para {h}. Asegúrate de tener espacio, batería y la app abierta."],
  s1t:["Tangaza biashara yako hapa","Advertise your business here","Faites la promotion de votre entreprise ici","أعلن عن نشاطك التجاري هنا","Рекламируйте свой бизнес здесь","在这里宣传您的业务","Anuncie o seu negócio aqui","Anuncia tu negocio aquí"],
  s1x:["Fikia maelfu ya wasikilizaji Arusha na duniani.","Reach thousands of listeners in Arusha and worldwide.","Touchez des milliers d'auditeurs à Arusha et dans le monde.","اوصل إلى آلاف المستمعين في أروشا وحول العالم.","Охватите тысячи слушателей в Аруше и по всему миру.","触达阿鲁沙及全球数千名听众。","Alcance milhares de ouvintes em Arusha e no mundo.","Llega a miles de oyentes en Arusha y en el mundo."],
  s2t:["Habari, michezo na burudani","News, sports and entertainment","Infos, sports et divertissement","أخبار ورياضة وترفيه","Новости, спорт и развлечения","新闻、体育与娱乐","Notícias, esportes e entretenimento","Noticias, deportes y entretenimiento"],
@@ -583,7 +783,40 @@ const TR = {
  s3t:["Nafasi ya mdhamini wako","Your sponsorship spot","Espace pour votre sponsor","مساحة لراعيك","Место для вашего спонсора","您的赞助位","Espaço para o seu patrocinador","Espacio para tu patrocinador"],
  s3x:["Weka bango na ujumbe wa kampuni yako kwenye app hii.","Put your company's banner and message in this app.","Placez la bannière et le message de votre entreprise dans cette appli.","ضع لافتة شركتك ورسالتها في هذا التطبيق.","Разместите баннер и сообщение вашей компании в этом приложении.","在本应用中展示贵公司的横幅和信息。","Coloque o banner e a mensagem da sua empresa neste app.","Pon el banner y el mensaje de tu empresa en esta app."],
  s4t:["Mtandao wa redio za jamii","A network of community radios","Un réseau de radios communautaires","شبكة من الإذاعات المجتمعية","Сеть общинных радиостанций","社区电台网络","Uma rede de rádios comunitárias","Una red de radios comunitarias"],
- s4x:["Tumeungana na redio {n} wanachama nchi nzima.","Connected with {n} member radios nationwide.","Reliés à {n} radios membres dans tout le pays.","متصلون بـ {n} إذاعة عضو في جميع أنحاء البلاد.","На связи с {n} радио-участниками по всей стране.","与全国 {n} 个成员电台相连。","Conectados a {n} rádios membros em todo o país.","Conectados con {n} radios miembros en todo el país."]
+ s4x:["Tumeungana na redio {n} wanachama nchi nzima.","Connected with {n} member radios nationwide.","Reliés à {n} radios membres dans tout le pays.","متصلون بـ {n} إذاعة عضو في جميع أنحاء البلاد.","На связи с {n} радио-участниками по всей стране.","与全国 {n} 个成员电台相连。","Conectados a {n} rádios membros em todo o país.","Conectados con {n} radios miembros en todo el país."],
+ skip:["Ruka", "Skip", "Passer", "تخطي", "Пропустить", "跳过", "Pular", "Saltar"],
+ tapStart:["Gusa kuanza", "Tap to start", "Touchez pour commencer", "اضغط للبدء", "Нажмите, чтобы начать", "点击开始", "Toque para começar", "Toca para empezar"],
+ nowLbl:["MUDA WA SASA", "CURRENT TIME", "HEURE ACTUELLE", "الوقت الحالي", "ТЕКУЩЕЕ ВРЕМЯ", "当前时间", "HORA ATUAL", "HORA ACTUAL"],
+ hmsLbl:["SAA : DAK : SEK", "H : M : S", "H : M : S", "س : د : ث", "Ч : М : С", "时 : 分 : 秒", "H : M : S", "H : M : S"],
+ cdDays:["Siku", "Days", "Jours", "أيام", "Дни", "天", "Dias", "Días"],
+ cdWeeks:["Wiki", "Weeks", "Semaines", "أسابيع", "Недели", "周", "Semanas", "Semanas"],
+ cdMonths:["Miezi", "Months", "Mois", "أشهر", "Месяцы", "月", "Meses", "Meses"],
+ cdHours:["Saa", "Hours", "Heures", "ساعات", "Часы", "时", "Horas", "Horas"],
+ cdMins:["Dakika", "Minutes", "Minutes", "دقائق", "Минуты", "分", "Minutos", "Minutos"],
+ cdSecs:["Sekunde", "Seconds", "Secondes", "ثوانٍ", "Секунды", "秒", "Segundos", "Segundos"],
+ before:["KABLA YA", "BEFORE", "AVANT LE", "قبل", "ДО", "距离", "ANTES DE", "ANTES DEL"],
+ countdown:["COUNT DOWN", "COUNT DOWN", "COMPTE À REBOURS", "العد التنازلي", "ОБРАТНЫЙ ОТСЧЁТ", "倒计时", "CONTAGEM", "CUENTA ATRÁS"],
+ recShort:["REKODI", "REC", "ENR.", "تسجيل", "ЗАПИСЬ", "录音", "GRAVAR", "GRABAR"],
+ sleepShort:["SAA YA KULALA", "SLEEP TIMER", "MINUTERIE", "مؤقت النوم", "ТАЙМЕР СНА", "睡眠定时", "TIMER", "TEMPORIZADOR"],
+ volShort:["SAUTI", "VOLUME", "VOLUME", "الصوت", "ГРОМК.", "音量", "VOLUME", "VOLUMEN"],
+ listening:["Unasikiliza MUBASHARA", "You are listening LIVE", "Vous écoutez EN DIRECT", "أنت تستمع مباشرة", "Вы слушаете В ЭФИРЕ", "您正在收听直播", "Você está ouvindo AO VIVO", "Estás escuchando EN VIVO"],
+ tapMic:["Gusa kipaza sauti usikilize", "Tap the mic to listen", "Touchez le micro pour écouter", "اضغط على الميكروفون للاستماع", "Нажмите на микрофон", "点击麦克风收听", "Toque no microfone para ouvir", "Toca el micrófono para escuchar"],
+ lvrTitle:["Kinasa Sauti Mubashara", "Live Voice Recorder", "Enregistreur en direct", "مسجل الصوت المباشر", "Диктофон прямого эфира", "直播录音机", "Gravador ao vivo", "Grabadora en vivo"],
+ recLive:["Inarekodi mubashara", "Recording live", "Enregistrement en direct", "تسجيل مباشر", "Идёт запись", "正在录音", "Gravando ao vivo", "Grabando en vivo"],
+ recReady:["Tayari", "Ready", "Prêt", "جاهز", "Готово", "就绪", "Pronto", "Listo"],
+ recLength:["Urefu wa rekodi", "Recording length", "Durée de l'enregistrement", "مدة التسجيل", "Длительность записи", "录音时长", "Duração da gravação", "Duración de la grabación"],
+ startedAt:["Ilianza saa", "Started at", "Début", "بدأ في", "Начало", "开始于", "Início", "Inicio"],
+ endedAt:["Iliisha saa", "Ended at", "Fin", "انتهى في", "Конец", "结束于", "Fim", "Fin"],
+ recFrom:["Chanzo cha rekodi", "Record from", "Source", "مصدر التسجيل", "Источник", "录制来源", "Fonte", "Fuente"],
+ recDate:["Tarehe ya kurekodi", "Date of recording", "Date d'enregistrement", "تاريخ التسجيل", "Дата записи", "录制日期", "Data da gravação", "Fecha de grabación"],
+ fileSize:["Ukubwa wa faili", "File size", "Taille du fichier", "حجم الملف", "Размер файла", "文件大小", "Tamanho do arquivo", "Tamaño del archivo"],
+ playRec:["Sikiliza rekodi", "Play recorded voice", "Écouter l'enregistrement", "تشغيل التسجيل", "Прослушать запись", "播放录音", "Ouvir gravação", "Reproducir grabación"],
+ pauseRec:["Sitisha", "Pause", "Pause", "إيقاف مؤقت", "Пауза", "暂停", "Pausar", "Pausar"],
+ savedRecs:["Rekodi zilizohifadhiwa", "Saved recordings", "Enregistrements", "التسجيلات المحفوظة", "Сохранённые записи", "已保存的录音", "Gravações salvas", "Grabaciones guardadas"],
+ pickRec:["Chagua rekodi kwenye orodha", "Pick a recording from the list", "Choisissez un enregistrement", "اختر تسجيلاً من القائمة", "Выберите запись из списка", "从列表中选择录音", "Escolha uma gravação", "Elige una grabación"],
+ openAll:["Fungua zote", "Open all", "Tout ouvrir", "افتح الكل", "Открыть все", "全部打开", "Abrir todos", "Abrir todos"],
+ cal:["Kalenda", "Calendar", "Calendrier", "التقويم", "Календарь", "日历", "Calendário", "Calendario"],
+ keepListen:["ENDELEA KUTUSIKILIZA", "KEEP LISTENING", "CONTINUEZ À NOUS ÉCOUTER", "واصلوا الاستماع إلينا", "ОСТАВАЙТЕСЬ С НАМИ", "继续收听我们", "CONTINUE NOS OUVINDO", "SIGUE ESCUCHÁNDONOS"],
 };
 
 /* ================= DATA ================= */
@@ -645,6 +878,11 @@ const ST = [
    Ikiwa tupu, app inasoma ads.json (GitHub), kisha matangazo ya majaribio ya admin, kisha sampuli. */
 const ADS_API = "https://tripleafm-ads.edwinmasai.workers.dev";
 
+/* picha/video za v7 (build inaweka majina ya faili au data URI) */
+const MEDIA = {introP:"intro_p.mp4",introL:"intro_l.mp4",introPP:"intro_p_poster.jpg",introLP:"intro_l_poster.jpg",clock:"clock.webp",
+  icWaves:"ic_waves.jpg",icVocal:"ic_vocal.jpg",icPod:"ic_podcast.jpg",icVoice:"ic_voice.jpg",icInsta:"ic_insta.jpg",icBook:"ic_book.jpg"};
+const LAND16 = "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/f3M/w3+zP8d/sz/Lv7M/z7+zP9O/sz/Xv7M/27+zP9+/sz/jv7M/4AAzP+QAMz/oADM/7AAzP/AAMz/0ADM/+AAzP/wAMz/AAHM/xABzP8hAcz/MQHM/0EBzP9RAcz/YQHM/3EBzP+BAcz/FATM/8QEzP9lBcz/dQXM/4UFzP+VBcz/pQXM/+r83P/6/Nz/Cv3c/xr93P8q/dz/Ov3c/0r93P9a/dz/av3c/3r93P+K/dz/mv3c/6r93P+6/dz/yv3c/9r93P/q/dz/+v3c/wv+3P8b/tz/K/7c/zv+3P9L/tz/W/7c/2v+3P97/tz/fADc/4wA3P+cANz/rADc/7wA3P/MANz/3ADc/+wA3P/8ANz/DAHc/xwB3P8sAdz/PAHc/0wB3P9cAdz/bAHc/3wB3P+MAdz//gPc/w4E3P8eBNz/fgTc/64E3P++BNz/7gTc/z4F3P9OBdz/XgXc/24F3P9+Bdz/jgXc/9n87P/p/Oz/+fzs/wn97P8Z/ez/Kf3s/zn97P9J/ez/Wf3s/2n97P95/ez/if3s/5n97P+p/ez/uf3s/8n97P/Z/ez/6f3s//n97P8J/uz/Gf7s/yn+7P85/uz/aQDs/3kA7P+JAOz/mQDs/6kA7P+5AOz/yQDs/9kA7P/pAOz/+QDs/wkB7P8ZAez/KQHs/zkB7P9JAez/WQHs/2kB7P95Aez/iQHs/5kB7P/6A+z/CgTs/1oE7P9qBOz/egTs/4oE7P+qBOz/ugTs/yoF7P86Bez/agXs/+j8/P/4/Pz/CP38/xj9/P8o/fz/OP38/0j9/P9Y/fz/aP38/3j9/P+I/fz/mP38/6j9/P+4/fz/yP38/9j9/P/o/fz/+P38/wj+/P8Y/vz/aAD8/3gA/P+IAPz/mAD8/6gA/P+4APz/yAD8/9gA/P/oAPz/+AD8/wgB/P8YAfz/KAH8/zgB/P9IAfz/WAH8/2gB/P94Afz/iAH8/5gB/P+oAfz/2AP8/+gD/P/4A/z/CAT8/0gE/P9YBPz/aAT8/3gE/P+IBPz/+AT8//j8DAAI/QwAGP0MACj9DAA4/QwASP0MAFj9DABo/QwAeP0MAIj9DACY/QwAqP0MALj9DADI/QwA2P0MAOj9DAD4/QwACP4MAGgADAB4AAwAiAAMAJgADACoAAwAuAAMAMgADADYAAwA6AAMAPgADAAIAQwAGAEMACgBDAA4AQwASAEMAFgBDABoAQwAeAEMAIgBDACYAQwAqAEMALgBDADpAwwA+QMMAEkEDABZBAwAaQQMAHkEDACJBAwAmQQMALkEDAD5/BwACf0cABn9HAAp/RwAOf0cAEn9HABZ/RwAaf0cAHn9HACJ/RwAmf0cAKn9HAC6/RwAyv0cANr9HADq/RwA+v0cAGoAHAB6ABwAigAcAJoAHACqABwAugAcAMoAHADaABwA6gAcAPoAHAAKARwAGgEcACoBHAA6ARwASgEcAFsBHABrARwAewEcAIsBHACbARwAqwEcALsBHADLARwA2wMcAPsDHABsBBwAfAQcAIwEHAD7/CwAC/0sABv9LAAr/SwAO/0sAEv9LABb/SwAa/0sAHv9LACM/SwAnP0sAKz9LAC8/SwAzP0sANz9LADs/SwAPgAsAF4ALABuACwAfgAsAI4ALACeACwArgAsAL4ALADOACwA3gAsAO4ALAD+ACwADgEsAB4BLAAuASwAPgEsAE4BLABeASwAbgEsAH4BLACOASwAngEsAK8BLAC/ASwAzwEsAN8BLADAAywA0AMsAPADLAAABCwAgQQsAJEELAChBCwA/vw8AA79PAAe/TwALv08AD79PABO/TwAXv08AG79PAB+/TwAjv08AJ79PACv/TwAv/08AKH/PACx/zwAwv88ANL/PADi/zwA8v88AAIAPAAyADwAQgA8AFIAPABiADwAcgA8AIMAPACTADwAowA8ALMAPADDADwA0wA8AOMAPADzADwAAwE8ABMBPAAkATwANAE8AEQBPABUATwAZAE8AHQBPACEATwAlAE8AKQBPAC0ATwAxAE8ANQBPADkATwAJgM8APcDPACIBDwAmAQ8AOkEPAAB/UwAEf1MACH9TAAy/UwAQv1MAFL9TABi/UwAcv1MAIL9TACS/UwAov1MALP9TACH/0wAl/9MAKf/TAC3/0wAx/9MANj/TADo/0wA+P9MAAgATAAYAEwAKABMADgATABIAEwAWQBMAGkATAB5AEwAiQBMAJkATACpAEwAuQBMAMoATADaAEwA6gBMAPoATAAKAUwAGgFMACoBTAA7AUwASwFMAFsBTABrAUwAewFMAIsBTACbAUwArAFMALwBTADMAUwA3AFMAOwBTAAfA0wALwNMANMETADjBEwAxPxcAOX8XAAW/VwAJv1cAEb9XABW/VwAZ/1cAHf9XACH/VwAl/1cAH7/XACO/1wAnv9cAK7/XAC+/1wAzv9cAN//XADv/1wA//9cAA8AXAAgAFwAMABcAEAAXABQAFwAYABcAHEAXACBAFwAkQBcAKEAXACxAFwAwgBcANIAXADiAFwA8gBcAAIBXAATAVwAIwFcADMBXABDAVwAVAFcAGQBXAB0AVwAhAFcAJQBXAClAVwAtQFcAMUBXADVAVwA5QFcAPYBXAAJA1wA3ANcAB0EXACeBFwAzwRcAN8EXACp/GwAufxsABv9bAAr/WwAO/1sAEz9bACd/WwAdf9sAIb/bACW/2wApv9sALf/bADH/2wA1/9sAOf/bAD4/2wACABsABgAbAApAGwAOQBsAEkAbABaAGwAagBsAHoAbACKAGwAmwBsAKsAbAC7AGwAzABsANwAbADsAGwA/ABsAA0BbAAdAWwALQFsAD4BbABOAWwAXgFsAG4BbAB/AWwAjwFsAJ8BbACwAWwA4AFsAPEBbAAGA2wAFgNsANkDbAAaBGwAKwRsAM4EbACe/HwArvx8AF7/fABv/3wAf/98AI//fACg/3wAsP98AMD/fADR/3wA4f98APL/fAACAHwAEgB8ACMAfAAzAHwARAB8AFQAfABkAHwAdQB8AIUAfACWAHwApgB8ALYAfADHAHwA1wB8AOcAfAD4AHwACAF8ABgBfAApAXwAOQF8AEoBfABaAXwAagF8AHsBfACLAXwAnAF8AKwBfAD0AnwABAN8ABQDfADZA3wACgR8ABoEfAArBHwAOwR8AN8EfABy/IwAg/yMAJP8jACk/IwAtPyMAFj/jABp/4wAev+MAIr/jACa/4wAq/+MALv/jADM/4wA3P+MAO3/jAD9/4wADgCMAB4AjAAvAIwAPwCMAFAAjABgAIwAcQCMAIEAjACSAIwAogCMALMAjADDAIwA1ACMAOQAjAD1AIwABQGMABYBjAAmAYwANwGMAEcBjABYAYwAaAGMAHkBjACJAYwAmgGMALsBjADLAYwA3AGMAPQCjAAEA4wAFQOMANsDjADrA4wA/AOMAAwEjAAdBIwALQSMAD4EjADCBIwAaPycAHn8nACK/JwAmvycAKv8nABl/5wAdf+cAIb/nACW/5wAp/+cALj/nADI/5wA2f+cAOr/nAD6/5wACwCcABsAnAAsAJwAPACcAE0AnABeAJwAbgCcAH8AnACQAJwAoACcALEAnADBAJwA0gCcAOMAnADzAJwABAGcABQBnAAlAZwANgGcAEYBnABXAZwAaAGcAHgBnACJAZwAuwGcAMsBnADcAZwA7AGcAP0BnADmApwA9gKcAAcDnAAYA5wA3wOcAO8DnAAABJwAEQScACEEnAAyBJwAtwScABz8rAAt/KwAPvysAE78rABf/KwAcPysAID8rABh/6wAcv+sAIP/rACU/6wApP+sALX/rADG/6wA1/+sAOf/rAD4/6wACQCsABoArAAqAKwAOwCsAEwArABdAKwAbQCsAH4ArACPAKwAoACsALAArADBAKwA0gCsAOMArADzAKwABAGsABUBrAAmAawANgGsAEcBrABYAawAaQGsAHkBrACsAawAvAGsAM0BrADeAawA7wGsAP8BrAAQAqwAIQKsAOoCrAD7AqwACwOsABwDrAAtA6wAswOsAMQDrADUA6wA5QOsAPYDrAAHBKwAFwSsACgErAC/BKwAAvy8ABL8vAAj/LwANPy8AHj8vACJ/LwAMv28AEP9vABg/7wAcP+8AIH/vACS/7wAo/+8ALT/vADF/7wA1v+8AOf/vAD4/7wACAC8ABkAvAAqALwAOwC8AEwAvABdALwAbgC8AH8AvACQALwAoQC8ALIAvADCALwA0wC8AOQAvAD1ALwABgG8ABcBvAAoAbwAOQG8AEoBvABaAbwAawG8AJ4BvACvAbwAwAG8ANEBvADiAbwA8wG8AAQCvAAUArwAJQK8ADYCvADfArwA8AK8AAEDvAASA7wAIwO8ADQDvABFA7wAuwO8AMwDvADdA7wA7gO8AP8DvAAQBLwAIAS8AEIEvADn+8wA+PvMAAn8zAAa/MwAK/zMAIH8zACS/MwACf3MAF//zABw/8wAgf/MAJL/zACj/8wAtP/MAMX/zADW/8wA5//MAPj/zAAKAMwAGwDMACwAzAA9AMwATgDMAF8AzABwAMwAgQDMAJIAzACjAMwAtADMAMUAzADWAMwA5wDMAPgAzAAKAcwAGwHMACwBzAA9AcwATgHMAF8BzABwAcwAkgHMAKMBzAC0AcwAxQHMANYBzADoAcwA+AHMAAoCzAAbAswALALMAD0CzADoAswA+QLMAAoDzAAbA8wALAPMAD0DzABOA8wAXwPMAKMDzAC0A8wAxQPMANYDzADoA8wA+QPMAAoEzAAbBMwATgTMAO/73AAA/NwAEvzcACP83ADh/NwA8vzcAF//3ABx/9wAgv/cAJP/3ACk/9wAtv/cAMf/3ADY/9wA6f/cAPv/3AAMANwAHQDcAC4A3ABAANwAUQDcAGIA3AB0ANwAhQDcAJYA3ACnANwAuADcAMoA3ADbANwA7ADcAP4A3AAPAdwAIAHcADEB3ABDAdwAVAHcAGUB3ACIAdwAmQHcAKoB3AC7AdwAzQHcAN4B3ADvAdwAAALcABIC3AAjAtwANALcAEUC3AC+AtwA0ALcAOEC3ADyAtwAAwPcABQD3AAmA9wANwPcAEgD3ABaA9wAawPcAHwD3ACeA9wAsAPcAMED3ADSA9wA5APcAPUD3AAGBNwAFwTcACkE3AA6BNwASwTcAFwE3ABuBNwAsvvsANX77ADn++wA+PvsAAr87AAb/OwALfzsAGH/7ABz/+wAhP/sAJb/7ACn/+wAuf/sAMr/7ADc/+wA7f/sAP7/7AAQAOwAIQDsADMA7ABEAOwAVgDsAGcA7AB5AOwAigDsAJwA7ACtAOwAvgDsANAA7ADhAOwA8wDsAAQB7AAWAewAJwHsADkB7ABKAewAXAHsAJAB7ACiAewAswHsAMQB7ADWAewA5wHsAPkB7AAKAuwAHALsAC0C7AA/AuwAuQLsAMoC7ADcAuwA7QLsAP8C7AAQA+wAIgPsADMD7ABEA+wAVgPsAGcD7AB5A+wAigPsAJwD7ACtA+wAvwPsANAD7ADiA+wA8wPsAAUE7AAWBOwAKATsADkE7ABKBOwAXATsAG0E7AB/BOwAkATsALME7ACq+/wAzfv8AN/7/ADw+/wAAvz8ABT8/AAl/PwA1vz8AHb//ACI//wAmv/8AKv//AC9//wAz//8AOD//ADy//wABAD8ABUA/AAnAPwAOQD8AEoA/ABcAPwAbgD8AH8A/ACRAPwAowD8ALQA/ADGAPwA2AD8AOoA/AD7APwADQH8AB8B/AAwAfwAQgH8AFQB/AB3AfwAiQH8AJoB/ACsAfwAvgH8AM8B/ADhAfwA8wH8AKQC/AC1AvwAxwL8ANkC/ADqAvwA/AL8AA4D/AAfA/wAMQP8AEMD/ABUA/wAZgP8AHgD/ACKA/wAmwP8AK0D/AC+A/wA0AP8AOID/AD0A/wABQT8ABcE/AApBPwAOgT8AEwE/ABeBPwAbwT8AIEE/ACTBPwApAT8AI/7DAGh+wwBxfsMAdf7DAHp+wwB+/sMAQ38DAEf/AwBMfwMAdL8DAF7/wwBjf8MAZ//DAGx/wwBw/8MAdX/DAHn/wwB+P8MAQoADAEcAAwBLgAMAUAADAFSAAwBZAAMAXYADAGIAAwBmgAMAawADAG+AAwB0AAMAeIADAH0AAwBBQEMARcBDAEpAQwBOwEMAU0BDAFxAQwBgwEMAZUBDAGnAQwBuQEMAcsBDAHcAQwB7gEMASQCDAFIAgwBWgIMAWwCDAF+AgwBkAIMAaICDAG0AgwBxgIMAdgCDAHpAgwB+wIMAQ0DDAEfAwwBMQMMAUMDDAFVAwwBZwMMAXkDDAGLAwwBnQMMAa8DDAHAAwwB0gMMAeQDDAH2AwwBCAQMARoEDAEsBAwBPgQMAVAEDAFiBAwBdAQMAYYEDAGYBAwBqgQMAQMFDAGr+xwBvfscAdD7HAHi+xwB9PscAQb8HAEY/BwBKvwcAc78HAFd/xwBlP8cAab/HAG4/xwByv8cAdz/HAHu/xwBAQAcARMAHAElABwBNwAcAUoAHAFcABwBbgAcAYAAHAGSABwBpAAcAbcAHAHJABwB2wAcAe0AHAH/ABwBEgEcASQBHAE2ARwBSAEcAWwBHAF/ARwBkQEcAaMBHAG1ARwBxwEcAdoBHAEQAhwBIgIcATUCHAFHAhwBWQIcAWsCHAF9AhwBkAIcAaICHAG0AhwBxgIcAdgCHAHqAhwB/QIcAQ8DHAEhAxwBMwMcAUUDHAFYAxwBagMcAXwDHAGOAxwBoAMcAbMDHAHFAxwB1wMcAekDHAH7AxwBDgQcASAEHAEyBBwBRAQcAVYEHAFoBBwBewQcAY0EHAGfBBwBsQQcAX/7LAGk+ywBtvssAcj7LAHb+ywB7vssAQD8LAES/CwBJfwsATf8LAFK/CwBXPwsAW/8LAGB/CwBy/wsAa7/LAHB/ywB0/8sAeb/LAH4/ywBCwAsAR0ALAEwACwBQgAsAVQALAFnACwBeQAsAYwALAGeACwBsQAsAcMALAHWACwB6AAsAfsALAENASwBIAEsATIBLAFFASwBVwEsAWoBLAF8ASwBjgEsAaEBLAG0ASwBxgEsAdgBLAH9ASwBEAIsASICLAE1AiwBRwIsAVoCLAFsAiwBfwIsAZECLAGkAiwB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";   // nchi kavu (gridi 1.6°) kwa globe ya login
+
 const ICON = {
  home:'<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',
  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
@@ -657,21 +895,22 @@ const ICON = {
  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>',
  at:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/>',
  ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/>',
- rec:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="currentColor"/>'
+ rec:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="currentColor"/>',
+ chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12.5h5"/>'
 };
 const svg = (p,w=2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 
 // t = ufunguo wa kichwa; s = ufunguo wa maelezo AU maandishi yasiyotafsiriwa (raw)
 const TILES = [
- {t:"t_home",raw:"Radio Tadio",i:"home",u:"https://radiotadio.co.tz/"},
+ {t:"t_home",raw:"Radio Tadio",img:"icWaves",u:"https://radiotadio.co.tz/"},
  {t:"t_about",s:"s_about",i:"info",u:"https://radiotadio.co.tz/kuhusu-sisi/"},
- {t:"t_members",s:"s_members",i:"radio",go:"wanachama"},
- {t:"t_pod",s:"s_pod",i:"pod",u:"https://radiotadio.co.tz/podikasti/"},
- {t:"t_adv",s:"s_adv",i:"ad",u:"https://radiotadio.co.tz/tangaza-nasi-2/"},
- {t:"t_contact",s:"s_contact",i:"mail",go:"wasiliana"},
- {t:"t_call",raw:"0713 515 936",i:"phone",u:"tel:+255713515936"},
- {tr:"Instagram",raw:"@tripleafm88.5",i:"ig",u:"https://www.instagram.com/tripleafm88.5/"},
- {t:"myRecs",s:"recsSub",i:"rec",go:"rekodi"}
+ {t:"t_members",s:"s_members",img:"icVocal",go:"wanachama"},
+ {t:"t_pod",s:"s_pod",img:"icPod",u:"https://radiotadio.co.tz/podikasti/"},
+ {t:"t_adv",s:"s_adv",img:"icVoice",u:"https://radiotadio.co.tz/tangaza-nasi-2/"},
+ {t:"t_contact",s:"s_contact",i:"chat",go:"wasiliana"},
+ {t:"t_call",raw:"+255 713 515 936",i:"phone",u:"tel:+255713515936"},
+ {tr:"Instagram",raw:"@tripleafm88.5",img:"icInsta",u:"https://www.instagram.com/tripleafm88.5/"},
+ {t:"myRecs",s:"recsSub",img:"icBook",go:"rekodi"}
 ];
 const CONTACTS = [
  ["phone","c_studio","+255 713 515 936","tel:+255713515936"],
@@ -693,6 +932,9 @@ let LANG = store.get("aaa_lang");
 if(!LCODES.includes(LANG)) LANG = "sw";                 // default: Kiswahili
 const t = (k,vars) => { const row=TR[k]; let s = row ? (row[LCODES.indexOf(LANG)] ?? row[0]) : k;
   if(vars) for(const v in vars) s = s.replace("{"+v+"}", vars[v]); return s; };
+const durLbl = m => { const n = m<60 ? String(m) : String(m/60).replace(".5","½"), u = t(m<60?"min":"hr");
+  return LANG==="sw" ? u+" "+n : n+" "+u; };
+const lenLbl = durLbl;
 const fmtTime = d => d.toLocaleTimeString(LANG==="zh"?"zh-CN":LANG, {hour:"2-digit",minute:"2-digit"});
 
 function applyLang(){
@@ -702,7 +944,7 @@ function applyLang(){
   document.querySelectorAll("[data-ia]").forEach(e=>{e.title=t(e.dataset.ia);e.setAttribute("aria-label",t(e.dataset.ia))});
   document.querySelectorAll(".langName").forEach(e=>e.textContent=LANGS[LCODES.indexOf(LANG)][1]);
   document.title = "Triple A FM 88.5 – " + t("slogan");
-  renderTiles(); renderContacts(); renderTimerOpts(); setHello(); setUI(curState); renderRecUI();
+  renderTiles(); renderContacts(); renderTimerOpts(); setHello(); setUI(curState); renderRecUI(); renderClocks(true); renderLVR();
   renderList(); if(curSel>=0) showInfo(curSel);
   if(lastChk) $("chkline").textContent = t("chkDone",{t:fmtTime(lastChk)}); else if(!checking) $("chkline").textContent=t("stChk");
   if(adList) renderAds(true);
@@ -717,11 +959,13 @@ $("langSheet").onclick = e => { if(e.target.id==="langSheet") $("langSheet").cla
 
 /* ================= RENDER UI ================= */
 function renderTiles(){
-  $("tiles").innerHTML = TILES.map(x=>{
+  const html = TILES.map(x=>{
     const ext=!!x.u, title=x.tr||t(x.t), sub=x.s?t(x.s):x.raw;
-    const inner=`<span class="ti">${svg(ICON[x.i])}</span><b>${esc(title)}</b><small>${esc(sub)}</small>${ext&&x.u.startsWith("http")?`<span class="ext">${svg(ICON.ext)}</span>`:""}`;
-    return ext ? `<a class="tile" href="${x.u}" ${x.u.startsWith("http")?'target="_blank" rel="noopener"':""}>${inner}</a>` : `<button class="tile" data-go="${x.go}">${inner}</button>`;
+    const ic = x.img ? `<img class="ic" src="${MEDIA[x.img]}" alt="" loading="lazy">` : `<span class="ic ics">${svg(ICON[x.i],1.8)}</span>`;
+    const inner=`${ic}<b>${esc(title)}</b><small>${esc(sub)}</small>`;
+    return ext ? `<a class="t" href="${x.u}" ${x.u.startsWith("http")?'target="_blank" rel="noopener"':""}>${inner}</a>` : `<button class="t" data-go="${x.go}">${inner}</button>`;
   }).join("");
+  $("tiles").innerHTML = html; $("tilesAll").innerHTML = html;
 }
 function renderContacts(){
   $("contacts").innerHTML = CONTACTS.map(([i,k,s,u])=>`<a class="cc" href="${u}" ${u.startsWith("http")?'target="_blank" rel="noopener"':""}>${svg(ICON[i])}<div><b>${esc(k?t(k):"Instagram")}</b><small>${esc(s)}</small></div></a>`).join("");
@@ -828,17 +1072,16 @@ function renderAds(force){
 setInterval(()=>renderAds(false), 30*1000);                       // tangazo linaanza/kuisha kwa saa yake
 setInterval(()=>loadAds().then(()=>renderAds(false)), 5*60*1000);  // vuta matangazo mapya
 
-// eq bars
-$("eq").innerHTML = Array.from({length:24},()=>"<i></i>").join("");
-const eqb=[...$("eq").children];
 
 /* ================= NAV ================= */
 function go(v){
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("show", s.id==="v-"+v));
+  document.body.classList.toggle("vh-huduma", v==="huduma");
+  if(v==="huduma") renderCal(true);
   scrollTo({top:0,behavior:"smooth"});
   if(v==="wanachama") requestAnimationFrame(()=>bigMap.resize());
   if(v==="home") requestAnimationFrame(()=>{heroGlobe.resize();miniMap.resize()});
-  if(v==="rekodi") renderRecList();
+  if(v==="rekodi"){ renderRecList(); requestAnimationFrame(drawWave); }
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]"); if(b) go(b.dataset.go);});
 
@@ -870,11 +1113,14 @@ function setUI(st){
   document.querySelectorAll(".pico").forEach(s=>s.innerHTML=want?PAUSE:PLAY);
   document.querySelectorAll(".liveTxt").forEach(s=>s.textContent=t(playing?"live":st==="loading"?"connecting":"stopped"));
   $("sub").textContent = t(playing?"subLive":st==="loading"?"subLoading":"subIdle");
+  $("rxInfo1").textContent = t(playing?"listening":st==="loading"?"connecting":"tapMic");
+  wavesPlay();
   if(statusKey) $("status").textContent=t(statusKey,statusVars);
   if("mediaSession" in navigator) navigator.mediaSession.playbackState = want?"playing":"paused";
 }
-setInterval(()=>eqb.forEach((b,i)=>b.style.height=(playing?4+Math.random()*22*(.4+.6*Math.abs(Math.sin(i*.6+Date.now()/350))):3)+"px"),140);
 function start(){ try{ $("recAudio").pause(); }catch(e){} want=true; setUI("loading"); setStatus(null);
+  ensureCtx();
+  if(LV.cors===true) audio.crossOrigin="anonymous"; else audio.removeAttribute("crossorigin");
   audio.src = STREAM + "?t=" + Date.now(); audio.load();
   audio.play().catch(err=>{ if(err.name==="NotAllowedError"){want=false;setUI("stopped");setStatus("tapAgain");} }); }
 function stop(){ want=false; clearTimeout(retryT); retry=0; audio.pause(); audio.removeAttribute("src"); audio.load(); setUI("stopped"); setStatus(null); }
@@ -883,14 +1129,21 @@ function reconnect(){ if(!want) return; clearTimeout(retryT);
   retry++; const w=Math.min(30,2*retry); setUI("loading"); setStatus("retry",{n:w});
   retryT=setTimeout(start,w*1000); }
 document.addEventListener("click",e=>{ if(e.target.closest("[data-toggle]")) want?stop():start(); });
-audio.addEventListener("playing",()=>{retry=0;setUI("playing");setStatus(null)});
+audio.addEventListener("playing",()=>{retry=0;setUI("playing");setStatus(null);attachAnalyser()});
 audio.addEventListener("waiting",()=>want&&setUI("loading"));
-audio.addEventListener("error",reconnect);
+audio.addEventListener("error",()=>{ if(audio.crossOrigin){ LV.cors=false; audio.removeAttribute("crossorigin"); if(want){ start(); return; } } reconnect(); });
 audio.addEventListener("ended",reconnect);
 audio.addEventListener("stalled",()=>{ if(want) setTimeout(()=>{ if(want&&audio.readyState<3) reconnect(); },8000); });
 addEventListener("online",()=>{ if(want) start(); });
 const vol=$("vol"); vol.value = store.get("aaa_vol") ?? 1; audio.volume=+vol.value;
-vol.oninput=()=>{audio.volume=+vol.value;store.set("aaa_vol",vol.value)};
+let lastVol=+vol.value||1;
+function volUI(){ const v=+vol.value; $("volBar").style.width=Math.round(v*100)+"%"; $("volIco").style.opacity=v?1:.45; }
+vol.oninput=()=>{audio.volume=+vol.value;store.set("aaa_vol",vol.value);volUI()};
+const setVol=v=>{ vol.value=Math.max(0,Math.min(1,Math.round(v*10)/10)); if(+vol.value) lastVol=+vol.value; vol.dispatchEvent(new Event("input")); };
+$("volUp").onclick=()=>setVol(+vol.value+.1);
+$("volDn").onclick=()=>setVol(+vol.value-.1);
+$("volMute").onclick=()=>setVol(+vol.value?0:(lastVol||1));
+volUI();
 if("mediaSession" in navigator){
   navigator.mediaSession.metadata = new MediaMetadata({title:"Triple A FM 88.5",artist:"",album:"Arusha, Tanzania",
     artwork:[{src:"icon-192.png",sizes:"192x192",type:"image/png"},{src:"icon-512.png",sizes:"512x512",type:"image/png"}]});
@@ -899,13 +1152,13 @@ if("mediaSession" in navigator){
 // sleep timer
 let sleepT=null, sleepEnd=0, sleepSel=0;
 function renderTimerOpts(){
-  $("opts").innerHTML=[15,30,45,60,90,120].map(m=>`<button data-m="${m}" class="${sleepSel===m&&sleepEnd?"sel":""}">${m<60?m+" "+t("min"):(m/60)+" "+t("hr")}</button>`).join("")+`<button data-m="0">${esc(t("timerOff"))}</button>`;
+  $("opts").innerHTML=[15,30,45,60,90,120].map(m=>`<button data-m="${m}" class="${sleepSel===m&&sleepEnd?"sel":""}">${durLbl(m)}</button>`).join("")+`<button data-m="0">${esc(t("timerOff"))}</button>`;
   showT();
 }
 $("opts").onclick=e=>{const b=e.target.closest("[data-m]"); if(!b) return; const m=+b.dataset.m; clearTimeout(sleepT); sleepEnd=0; sleepSel=m;
   if(m){sleepEnd=Date.now()+m*60000; sleepT=setTimeout(()=>{stop();sleepEnd=0;renderTimerOpts()},m*60000)}
   renderTimerOpts();};
-function showT(){$("timerBtn").classList.toggle("act",!!sleepEnd);$("timerLeft").textContent=sleepEnd?t("timerAt",{t:fmtTime(new Date(sleepEnd))}):""}
+function showT(){$("timerBtn").classList.toggle("act",!!sleepEnd);$("timerLeft").textContent=sleepEnd?t("timerAt",{t:fmtTime(new Date(sleepEnd))}):""; $("rxSleepT").textContent=sleepEnd?fmtTime(new Date(sleepEnd)):""}
 $("timerBtn").onclick=()=>{showT();$("sheet").classList.add("show")};
 $("closeSheet").onclick=()=>$("sheet").classList.remove("show");
 $("sheet").onclick=e=>{if(e.target.id==="sheet")$("sheet").classList.remove("show")};
@@ -951,11 +1204,57 @@ function makeGlobe(cv,opt){
   function slerp(a,b,u){const d=Math.acos(Math.min(1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2]));if(d<1e-6)return a;const s=Math.sin(d),A=Math.sin((1-u)*d)/s,B=Math.sin(u*d)/s;return[A*a[0]+B*b[0],A*a[1]+B*b[1],A*a[2]+B*b[2]]}
   const ll=v=>[Math.atan2(v[1],v[0])/D,Math.asin(Math.max(-1,Math.min(1,v[2])))/D];
   const hq=v3(HQ.lon,HQ.lat);
+  /* ---- v7 "lux": mwonekano wa LOGIN_VIEW (mabara ya dhahabu/fedha, mtandao wa dhahabu, pete za moshi) ---- */
+  let LP=null, SPR=null, NET=null, lastF=0;
+  function luxInit(){
+    const b=atob(LAND16), n=b.length/4, g16=j=>((b.charCodeAt(j)|(b.charCodeAt(j+1)<<8))<<16>>16)/10; LP=new Array(n);
+    for(let i=0;i<n;i++){ const lo=g16(4*i), la=g16(4*i+2); const mix=.5+.5*Math.sin(lo*.05+la*.11)*Math.cos(la*.07-lo*.03); LP[i]=[lo,la,Math.min(5,Math.max(0,Math.round(mix*5)))]; }
+    SPR=[]; for(let k=0;k<6;k++){ SPR[k]=[]; for(let L=0;L<4;L++){ const o=document.createElement("canvas"); o.width=o.height=24; const g=o.getContext("2d"), u=k/5, sh=.42+.2*L;
+      const base=[255*(1-u)+205*u,188*(1-u)+214*u,70*(1-u)+228*u].map(v=>Math.round(Math.min(255,v*sh)));
+      const hi=[255,Math.round(240*(1-u)+250*u),Math.round(190*(1-u)+255*u)].map(v=>Math.round(v*(.5+.17*L)));
+      const gr=g.createRadialGradient(9,9,1,12,12,12); gr.addColorStop(0,`rgb(${hi})`); gr.addColorStop(.5,`rgb(${base})`); gr.addColorStop(1,`rgba(${base},0)`);
+      g.fillStyle=gr; g.beginPath(); g.arc(12,12,12,0,7); g.fill(); SPR[k][L]=o; } }
+    let sd=7; const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+    const nodes=[]; for(let i=0;i<60;i++){ const p=LP[Math.floor(rnd()*n)]; nodes.push([p[0],p[1],rnd()*6.28]); }
+    CITIES.forEach(q=>nodes.push([q[0],q[1],rnd()*6.28]));
+    const V=nodes.map(p=>v3(p[0],p[1])), edges=[];
+    V.forEach((a,i)=>{ const d=V.map((bb,j)=>[j,j===i?9:Math.acos(Math.min(1,a[0]*bb[0]+a[1]*bb[1]+a[2]*bb[2]))]).sort((x,y)=>x[1]-y[1]);
+      for(let q=0;q<2;q++){ const j=d[q][0]; if(d[q][1]<.95 && !edges.some(e=>e[0]===j&&e[1]===i)) edges.push([i,j]); } });
+    NET={nodes,V,edges};
+  }
+  function luxBase(tt,l0){
+    if(!LP) luxInit();
+    c.fillStyle="#fff1cc"; for(let i=0;i<80;i++){const sx=(i*137.5%W), sy=(i*91.7%H); c.globalAlpha=.12+.4*Math.abs(Math.sin(tt*.7+i)); c.fillRect(sx,sy,1.4,1.4)} c.globalAlpha=1;
+    let g=c.createRadialGradient(cx,cy,R*.92,cx,cy,R*1.55); g.addColorStop(0,"rgba(255,186,70,.30)"); g.addColorStop(.45,"rgba(80,140,255,.10)"); g.addColorStop(1,"rgba(0,0,0,0)");
+    c.fillStyle=g; c.beginPath(); c.arc(cx,cy,R*1.55,0,7); c.fill();
+    g=c.createRadialGradient(cx-R*.35,cy-R*.4,R*.05,cx,cy,R); g.addColorStop(0,"#21507f"); g.addColorStop(.55,"#0b2140"); g.addColorStop(1,"#020814");
+    c.fillStyle=g; c.beginPath(); c.arc(cx,cy,R,0,7); c.fill();
+    c.strokeStyle="rgba(255,206,120,.07)"; c.lineWidth=.7;
+    for(let lo=-180;lo<180;lo+=30){c.beginPath();let pen=false;for(let la=-90;la<=90;la+=6){const[x,y,z]=P(lo,la,l0);if(z>0){pen?c.lineTo(x,y):c.moveTo(x,y);pen=true}else pen=false}c.stroke()}
+    const s=R*.034, Lx=-.5, Ly=.6, Lz=.62;
+    for(const [lo,la,k] of LP){ const[x,y,z]=P(lo,la,l0); if(z<=.03) continue;
+      let lam=((x-cx)/R*Lx-(y-cy)/R*Ly+z*Lz)*.85+.3; lam=lam<0?0:lam>.999?.999:lam;
+      const ss=s*(.6+.4*z); c.globalAlpha=.4+.5*z; c.drawImage(SPR[k][lam*4|0],x-ss/2,y-ss/2,ss,ss); }
+    c.globalAlpha=1;
+    c.strokeStyle="rgba(200,228,255,.55)"; c.lineWidth=1.3; c.beginPath(); c.arc(cx,cy,R,0,7); c.stroke();
+    c.strokeStyle="rgba(255,206,120,.28)"; c.lineWidth=1; c.beginPath(); c.arc(cx,cy,R*1.02,0,7); c.stroke();
+    // mtandao wa dhahabu
+    c.lineWidth=.8; c.strokeStyle="rgba(255,204,100,.38)";
+    for(const [i,j] of NET.edges){ c.beginPath(); let pen=false; for(let q=0;q<=8;q++){ const [lo,la]=ll(slerp(NET.V[i],NET.V[j],q/8)); const[x,y,z]=P(lo,la,l0,1.012); if(z>0){pen?c.lineTo(x,y):c.moveTo(x,y);pen=true}else pen=false } c.stroke(); }
+    for(const [lo,la,ph] of NET.nodes){ const[x,y,z]=P(lo,la,l0,1.012); if(z>0) goldDot(c,x,y,1+.9*(.5+.5*Math.sin(tt*2+ph)),.55+.45*z); }
+    // pete za moshi wa dhahabu
+    c.save(); c.translate(cx,cy); c.rotate(-.35+Math.sin(tt*.2)*.06);
+    for(let k=0;k<2;k++){ const rx=R*(1.13+k*.1), ry=R*(.33+k*.09), wob=Math.sin(tt*.6+k)*.04;
+      for(const [w,a] of [[R*.10,.045],[R*.045,.08],[R*.015,.18],[1.6,.55]]){ c.strokeStyle=`rgba(255,${200+k*20},${120+k*40},${a})`; c.lineWidth=w; c.beginPath(); c.ellipse(0,0,rx,ry*(1+wob),k*.55,0,7); c.stroke(); } }
+    c.restore();
+  }
   function frame(now){
     if(!run) return; raf=requestAnimationFrame(frame); if(!W){resize();return}
+    if(opt.lux){ if(now-lastF<30) return; lastF=now; }
     const tt=(now-t0)/1000*(RM?.15:1);
     const l0=(HQ.lon+Math.sin(tt*.11)*105)*D;
     c.clearRect(0,0,W,H);
+    if(opt.lux) luxBase(tt,l0); else {
     c.fillStyle="#9fd8ff"; for(let i=0;i<70;i++){const sx=(i*137.5%W), sy=(i*91.7%H); c.globalAlpha=.15+.35*Math.abs(Math.sin(tt*.8+i)); c.fillRect(sx,sy,1.4,1.4)} c.globalAlpha=1;
     let g=c.createRadialGradient(cx,cy,R*.9,cx,cy,R*1.35); g.addColorStop(0,"rgba(65,200,255,.35)"); g.addColorStop(1,"rgba(65,200,255,0)");
     c.fillStyle=g; c.beginPath(); c.arc(cx,cy,R*1.35,0,7); c.fill();
@@ -971,6 +1270,7 @@ function makeGlobe(cv,opt){
     c.shadowBlur=0;
     c.fillStyle="rgba(255,255,255,.18)"; c.strokeStyle="#fff"; c.lineWidth=1.3;
     for(const ring of GEO.ea["834"]||[]){c.beginPath();let ok=true;ring.forEach(([lo,la],i)=>{const[x,y,z]=P(lo,la,l0);if(z<=0)ok=false;i?c.lineTo(x,y):c.moveTo(x,y)});if(ok){c.fill();c.stroke()}}
+    }
     // redio wanachama: dots za dhahabu
     for(const s of ST){const[x,y,z]=P(s.lon,s.lat,l0); if(z>0) goldDot(c,x,y,1.3,.9)}
     // tracks (fedha/nyeupe) kutoka Arusha kwenda duniani + dots za dhahabu zinazosafiri
@@ -1116,7 +1416,7 @@ const RDB = {
   delPart(k){ return this.tx("parts","readwrite",s=>s.delete(k)); }
 };
 const REC = { on:false, id:null, ctl:null, t0:0, bytes:0, parts:0, buf:[], bufBytes:0, mime:"audio/mpeg", tick:null, flushT:null, stopT:null, limit:0 };
-const LENS = [0,15,30,60,90,120];
+const LENS = [0,15,30,60,90,120,180,240,360,480,600,720];   // dakika (hadi saa 12)
 const pad2 = n => String(n).padStart(2,"0");
 const hms = s => { s=Math.max(0,Math.round(s)); const h=Math.floor(s/3600), m=Math.floor(s%3600/60); return (h?h+":"+pad2(m):m)+":"+pad2(s%60); };
 const mb = b => b>=1073741824 ? (b/1073741824).toFixed(1)+" GB" : (b/1048576).toFixed(1)+" MB";
@@ -1164,7 +1464,8 @@ async function stopRec(why){
   try{ await flushRec(); }catch(e){}
   const meta={id:REC.id,title:REC.title,t0:REC.t0,dur:(Date.now()-REC.t0)/1000,size:REC.bytes,parts:REC.parts,mime:REC.mime,state:"done"};
   if(!REC.bytes){ await RDB.delMeta(REC.id).catch(()=>{}); recMsg(t("recFail"),true); }
-  else { await RDB.putMeta(meta).catch(()=>{}); recMsg(why==="lost"?t("recLost"):t("recSaved"), why==="lost"); }
+  else { if(meta.dur>20){ lastRate=Math.round(meta.size/meta.dur); store.set("aaa_rec_rate",lastRate); }
+    await RDB.putMeta(meta).catch(()=>{}); selId=meta.id; recMsg(why==="lost"?t("recLost"):t("recSaved"), why==="lost"); }
   renderRecUI(); renderRecList();
 }
 let recMsgT=null;
@@ -1176,12 +1477,20 @@ function renderRecUI(){
   $("bigRec").classList.toggle("on",on); $("bigRecT").textContent=on?t("recStop"):t("recNow");
   const left = on&&REC.limit ? " / "+hms(REC.limit*60) : "";
   el.innerHTML = (on?`<b>${hms(secs)}${left}</b>${mb(REC.bytes)}`:"") + (el.dataset.msg?`<div style="color:${el.dataset.bad?"#ff8a8a":"#9ff0b8"}">${esc(el.dataset.msg)}</div>`:"");
-  const lenOpts=LENS.map(m=>`<option value="${m}">${m?(m<60?m+" "+t("min"):(m/60)+" "+t("hr")):esc(t("untilStop"))}</option>`).join("");
+  const lenOpts=LENS.map(m=>`<option value="${m}">${m?lenLbl(m):esc(t("untilStop"))}</option>`).join("");
   const keep=(id)=>{ const s=$(id), v=s.value; s.innerHTML=id==="schLen"?lenOpts.replace(/<option value="0">.*?<\/option>/,""):lenOpts; if(v) s.value=v; else if(id==="schLen") s.value="60"; };
   if($("recLen").dataset.lang!==LANG){ keep("recLen"); keep("schLen"); $("recLen").dataset.lang=LANG; }
   $("recLen").disabled=on;
-  renderSch();
+  lenWarn("recLen","recWarn"); lenWarn("schLen","schWarn");
+  renderSch(); renderLVR(); drawWave();
 }
+// makadirio ya nafasi kwa rekodi ndefu (saa 3+): kasi ya stream iliyopimwa, au 128 kbps
+let lastRate = +(store.get("aaa_rec_rate")||0) || 16000;   // bytes kwa sekunde
+
+function lenWarn(sel,box){ const m=+$(sel).value||0, el=$(box); if(m<180){ el.hidden=true; return; }
+  el.hidden=false; el.textContent=t("longWarn",{s:mb(lastRate*m*60),h:lenLbl(m)}); }
+$("recLen").addEventListener("change",()=>lenWarn("recLen","recWarn"));
+$("schLen").addEventListener("change",()=>lenWarn("schLen","schWarn"));
 $("bigRec").onclick=()=>{ REC.on?stopRec("user"):startRec(+$("recLen").value); };
 $("recBtn").onclick=()=>{ if(REC.on) stopRec("user"); else { startRec(+$("recLen").value||0); } };
 
@@ -1190,39 +1499,29 @@ let recItems=[], playingId=null, curURL=null, editId=null, delArm=null;
 async function blobOf(m){ const parts=[]; for(let i=0;i<m.parts;i++){ const b=await RDB.getPart(m.id+":"+i); if(b) parts.push(b); } return new Blob(parts,{type:m.mime||"audio/mpeg"}); }
 async function renderRecList(){
   try{ recItems=(await RDB.allMeta()).filter(m=>m.state==="done"||(m.state==="rec"&&m.id!==REC.id)).sort((a,b)=>b.t0-a.t0); }catch(e){ recItems=[]; }
+  if(!selRec()) selId = recItems.length ? recItems[0].id : null;
   const PLAYI='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>', PAUSEI='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
   const au=$("recAudio");
   $("rlist").innerHTML = recItems.length ? recItems.map(m=>{ const pl=playingId===m.id&&!au.paused;
-    const title = editId===m.id ? `<input id="renIn" value="${esc(m.title)}" maxlength="80"><div class="ra"><button data-rs="${m.id}">${esc(t("save"))}</button></div>`
-      : `<b>${esc(m.title)}</b><small>${hms(m.dur)} · ${mb(m.size)} · ${extOf(m.mime).toUpperCase()}</small>
-         <div class="ra"><button data-rn="${m.id}">✏ ${esc(t("rename"))}</button>${ALLOW_DOWNLOAD?`<button data-dl="${m.id}">⬇ ${esc(t("download"))}</button>`:""}<button class="x" data-rd="${m.id}">${delArm===m.id?esc(t("delSure")):"🗑 "+esc(t("del"))}</button></div>`;
-    return `<li class="ritem ${playingId===m.id?"playing":""}"><button class="rplay" data-rp="${m.id}" aria-label="${esc(t("play"))}">${pl?PAUSEI:PLAYI}</button><div>${title}</div></li>`; }).join("")
+    return `<li class="ritem ${m.id===selId?"sel":""} ${playingId===m.id?"playing":""}" data-sel="${m.id}"><button class="rplay" data-rp="${m.id}" aria-label="${esc(t("play"))}">${pl?PAUSEI:PLAYI}</button><div><b>${esc(m.title)}</b><small>${hms(m.dur)} · ${mb(m.size)} · ${extOf(m.mime).toUpperCase()}</small></div></li>`; }).join("")
     : `<li class="rempty">${esc(t("noRecs"))}</li>`;
   $("puse").hidden=!ALLOW_DOWNLOAD;
   try{ if(navigator.storage&&navigator.storage.estimate){ const e=await navigator.storage.estimate(); $("storeInfo").textContent=t("storage",{u:mb(e.usage||0),q:mb(e.quota||0)})+" ·"; } }catch(e){}
-  const ri=$("renIn"); if(ri){ ri.focus(); ri.select(); ri.onkeydown=ev=>{ if(ev.key==="Enter") saveRename(); if(ev.key==="Escape"){editId=null;renderRecList()} }; }
+  renderLVR(); drawWave();
 }
-async function saveRename(){ const m=recItems.find(x=>x.id===editId), v=($("renIn")||{}).value; if(m&&v&&v.trim()){ m.title=v.trim().slice(0,80); await RDB.putMeta(m); } editId=null; renderRecList(); }
+async function saveRename(){ const m=recItems.find(x=>x.id===editId), v=$("renIn").value; if(m&&v&&v.trim()){ m.title=v.trim().slice(0,80); await RDB.putMeta(m); } editId=null; $("lvrRenBox").hidden=true; renderRecList(); }
 $("rlist").addEventListener("click",async e=>{
-  const b=e.target.closest("button"); if(!b) return; const au=$("recAudio");
-  if(b.dataset.rp){ const m=recItems.find(x=>x.id===b.dataset.rp); if(!m) return;
-    if(playingId===m.id){ au.paused?au.play():au.pause(); return; }
-    if(want) stop();                                         // zima redio mubashara ukisikiliza rekodi
-    if(curURL) URL.revokeObjectURL(curURL); curURL=URL.createObjectURL(await blobOf(m)); playingId=m.id; au.src=curURL; au.play().catch(()=>{}); renderRecList(); }
-  if(b.dataset.rn){ editId=b.dataset.rn; renderRecList(); }
-  if(b.dataset.rs){ saveRename(); }
-  if(b.dataset.dl){ const m=recItems.find(x=>x.id===b.dataset.dl); if(!m) return; const u=URL.createObjectURL(await blobOf(m)); const a=document.createElement("a");
-    a.href=u; a.download=m.title.replace(/[^A-Za-z0-9 _.-]+/g,"").replace(/\s+/g,"_").replace(/_+/g,"_")+"."+extOf(m.mime); document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),60000); }
-  if(b.dataset.rd){ const id=b.dataset.rd; if(delArm!==id){ delArm=id; renderRecList(); setTimeout(()=>{ if(delArm===id){delArm=null;renderRecList()} },3500); return; }
-    delArm=null; const m=recItems.find(x=>x.id===id); if(playingId===id){ au.pause(); au.removeAttribute("src"); playingId=null; }
-    if(m) for(let i=0;i<m.parts;i++) await RDB.delPart(id+":"+i).catch(()=>{}); await RDB.delMeta(id).catch(()=>{}); renderRecList(); }
+  const li=e.target.closest("[data-sel]"); if(!li) return; const id=li.dataset.sel;
+  if(selId!==id){ selId=id; delArm=null; editId=null; $("lvrRenBox").hidden=true; }
+  if(e.target.closest("[data-rp]")){ await playSel(); return; }
+  renderRecList();
 });
-["play","pause","ended"].forEach(ev=>$("recAudio").addEventListener(ev,()=>{ if(ev==="ended") playingId=null; renderRecList(); }));
+["play","pause","ended","timeupdate"].forEach(ev=>$("recAudio").addEventListener(ev,()=>{ if(ev==="ended") playingId=null; if(ev==="timeupdate"){ renderLVR(); return; } renderRecList(); }));
 
 /* ---- Rekodi kwa ratiba (app ikiwa wazi) ---- */
 function getSch(){ try{ return JSON.parse(store.get("aaa_rec_sch")||"null"); }catch(e){ return null; } }
 function renderSch(){ const s=getSch(); $("schCancel").hidden=!s; $("schNote").hidden=!s;
-  if(s){ const d=new Date(s.at), isT=d.toDateString()===new Date().toDateString(); $("schNote").textContent=t("schPending",{d:t(isT?"today":"tomorrow"),t:fmtTime(d),m:s.mins}); } }
+  if(s){ const d=new Date(s.at), isT=d.toDateString()===new Date().toDateString(); $("schNote").textContent=t("schPending",{d:t(isT?"today":"tomorrow"),t:fmtTime(d),m:durLbl(s.mins)}); } }
 $("schSet").onclick=()=>{ const v=$("schTime").value; if(!v) { $("schTime").focus(); return; } const [hh,mm]=v.split(":").map(Number);
   const d=new Date(); d.setHours(hh,mm,0,0); if(d.getTime()<=Date.now()+5000) d.setDate(d.getDate()+1);
   store.set("aaa_rec_sch",JSON.stringify({at:d.getTime(),mins:+$("schLen").value||60})); renderSch(); };
@@ -1239,12 +1538,151 @@ addEventListener("beforeunload",e=>{ if(REC.on){ flushRec(); e.preventDefault();
 const netUI=()=>{ $("offNote").hidden=navigator.onLine; };
 addEventListener("online",netUI); addEventListener("offline",netUI); netUI();
 
+/* ================= v7: INTRO VIDEO ================= */
+(function intro(){
+  const el=$("intro"), v=$("introV"); if(!el) return;
+  if(/[?&]nointro/.test(location.search)){ el.remove(); return; }
+  const land=matchMedia("(min-aspect-ratio:1/1)").matches;
+  v.poster = land?MEDIA.introLP:MEDIA.introPP; v.src = land?MEDIA.introL:MEDIA.introP;
+  let done=false, tm=null;
+  const end=()=>{ if(done) return; done=true; clearTimeout(tm); try{v.pause()}catch(e){} el.classList.add("out"); setTimeout(()=>{ v.removeAttribute("src"); v.load(); el.remove(); },800); };
+  v.addEventListener("ended",end); v.addEventListener("error",end); $("introSkip").onclick=end;
+  $("introGo").onclick=()=>{ $("introGo").hidden=true; v.muted=false; try{v.currentTime=0}catch(e){} v.play().catch(end); };
+  v.muted=false;
+  v.play().catch(()=>{ $("introGo").hidden=false; });                   // kivinjari kimezuia sauti: subiri mguso
+  tm=setTimeout(()=>{ if(!done && v.readyState<2 && $("introGo").hidden) end(); },9000);   // video haikupakia
+})();
+
+/* ================= v7: SAA HAI + COUNTDOWN + KALENDA ================= */
+const LOC = () => ({sw:"sw-TZ",en:"en-GB",fr:"fr-FR",ar:"ar",ru:"ru-RU",zh:"zh-CN",pt:"pt-PT",es:"es-ES"})[LANG]||"sw-TZ";
+const SW_DAYS=["Jtt","Jnn","Jtn","Alh","Iju","Jms","Jpl"];
+function fmtD(d,o){ try{ return new Intl.DateTimeFormat(LOC(),o).format(d); }catch(e){ return d.toDateString(); } }
+function clockHTML(){
+  const U=["cdDays","cdWeeks","cdMonths","cdHours","cdMins","cdSecs"];
+  return `<div class="clk"><img src="${MEDIA.clock}" alt="" draggable="false">
+   <span class="c-lbl" data-i="nowLbl">${esc(t("nowLbl"))}</span><span class="c-time" data-clk="time"></span><span class="c-hms" data-i="hmsLbl">${esc(t("hmsLbl"))}</span>
+   <span class="c-d1" data-clk="wd"></span><span class="c-d2" data-clk="date"></span>
+   ${U.map((k,i)=>`<span class="c-n" style="--x:${i}" data-clk="n${i}">0</span><span class="c-u" style="--x:${i}" data-i="${k}">${esc(t(k))}</span>`).join("")}
+   <span class="c-before" data-i="before">${esc(t("before"))}</span><span class="c-target" data-clk="target"></span></div>`;
+}
+document.querySelectorAll("[data-clockbox]").forEach(b=>{ b.innerHTML=clockHTML(); b.firstChild.onclick=e=>{ const c=e.currentTarget; document.fullscreenElement?document.exitFullscreen():c.requestFullscreen&&c.requestFullscreen().catch(()=>{}); }; });
+let calDay="";
+function renderCal(force){
+  const n=new Date(); if(!force && calDay===n.toDateString()+LANG) return; calDay=n.toDateString()+LANG;
+  const y=n.getFullYear(), m=n.getMonth();
+  const days = LANG==="sw" ? SW_DAYS : Array.from({length:7},(_,i)=>fmtD(new Date(2024,0,1+i),{weekday:"short"}));   // 1 Jan 2024 = Jumatatu
+  let h=`<h4>${esc(fmtD(n,{month:"long",year:"numeric"}))}</h4>`+days.map(x=>`<i>${esc(x)}</i>`).join("");
+  h+="<span></span>".repeat((new Date(y,m,1).getDay()+6)%7);
+  for(let d=1; d<=new Date(y,m+1,0).getDate(); d++) h+=`<span class="${d===n.getDate()?"on":""}">${d}</span>`;
+  document.querySelectorAll("[data-cal]").forEach(c=>c.innerHTML=h);
+}
+function renderClocks(force){
+  const n=new Date(), y=n.getFullYear(), m=n.getMonth(), end=new Date(y+1,0,1);
+  const s=Math.max(0,Math.floor((end-n)/1000)), days=Math.floor(s/86400);
+  let mo=Math.max(0,(end.getFullYear()-y)*12-m);
+  const at=k=>{const d=new Date(n);d.setDate(1);d.setMonth(m+k);d.setDate(Math.min(n.getDate(),new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));return d};
+  while(mo&&at(mo)>end) mo--;
+  const V={time:`${pad2(n.getHours())}:${pad2(n.getMinutes())}:${pad2(n.getSeconds())}`,
+    wd:fmtD(n,{weekday:"long"}), date:fmtD(n,{day:"numeric",month:"long",year:"numeric"}),
+    target:fmtD(end,{day:"numeric",month:"long",year:"numeric"}).toLocaleUpperCase(LOC()),
+    n0:days,n1:Math.floor(days/7),n2:mo,n3:Math.floor(s/3600)%24,n4:Math.floor(s/60)%60,n5:s%60};
+  document.querySelectorAll("[data-clk]").forEach(e=>{ const v=String(V[e.dataset.clk]); if(e.textContent!==v) e.textContent=v; });
+  renderCal(force);
+}
+setInterval(()=>renderClocks(false),1000);
+
+/* ================= v7: KIWANGO CHA SAUTI → WAVES (video) ================= */
+const LV={v:0, tgt:0, cors:null, ctx:null, an:null, buf:null, srcEl:null, sim:0};
+const wv=$("wv"), waves=$("waves");
+function ensureCtx(){ try{ const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return; if(!LV.ctx) LV.ctx=new AC(); if(LV.ctx.state==="suspended") LV.ctx.resume().catch(()=>{}); }catch(e){} }
+async function corsProbe(){            // je, stream inaruhusu kusomwa (CORS)? ndipo tupime sauti halisi
+  if(LV.cors!==null) return LV.cors;
+  const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(),6000);
+  try{ const r=await fetch(STREAM+"?c="+Date.now(),{mode:"cors",cache:"no-store",signal:ctl.signal}); LV.cors=!!r.ok; }catch(e){ LV.cors=false; }
+  clearTimeout(tm); try{ctl.abort()}catch(e){} return LV.cors;
+}
+function attachAnalyser(){
+  // captureStream haibadilishi njia ya sauti, hivyo redio inaendelea hata skrini ikizimwa
+  if(!LV.ctx || !audio.crossOrigin) return;
+  try{ const cap = audio.captureStream ? audio.captureStream() : audio.mozCaptureStream ? audio.mozCaptureStream() : null; if(!cap||!cap.getAudioTracks().length) return;
+    if(LV.srcEl){ try{LV.srcEl.disconnect()}catch(e){} }
+    LV.srcEl=LV.ctx.createMediaStreamSource(cap); LV.an=LV.ctx.createAnalyser(); LV.an.fftSize=1024; LV.buf=new Uint8Array(LV.an.fftSize); LV.srcEl.connect(LV.an);
+  }catch(e){ LV.an=null; }
+}
+function wavesPlay(){ if(!waves) return; if(playing){ waves.play().catch(()=>{}); } else { waves.pause(); } }
+let lvT=0, rateT=0;
+function lvLoop(now){
+  requestAnimationFrame(lvLoop); if(now-lvT<33) return; lvT=now;
+  let tg=0;
+  if(playing){
+    if(LV.an){ LV.an.getByteTimeDomainData(LV.buf); let q=0; for(let i=0;i<LV.buf.length;i+=4){ const x=(LV.buf[i]-128)/128; q+=x*x; } tg=Math.min(1,Math.sqrt(q/(LV.buf.length/4))*3.4); }
+    else { const s=now/1000; LV.sim += (Math.random()-.5)*.35; LV.sim*=.86; tg=.5+.22*Math.sin(s*2.3)*Math.sin(s*.77)+.18*Math.sin(s*5.1+Math.sin(s))+LV.sim*.6; }
+    tg = Math.max(.08,Math.min(1,tg)) * (.3+.7*audio.volume);
+  }
+  LV.v += (tg-LV.v)*(tg>LV.v?.45:.18);
+  if(wv) wv.style.setProperty("--lv",LV.v.toFixed(3));
+  if(waves && playing && now-rateT>450){ rateT=now; try{ waves.playbackRate=Math.max(.5,Math.min(1.6,.55+LV.v*1.05)); }catch(e){} }
+}
+requestAnimationFrame(lvLoop);
+corsProbe();
+
+/* ================= v7: KINASA SAUTI (Rekodi zangu) ================= */
+const hms3 = s => { s=Math.max(0,Math.floor(s)); return pad2(Math.floor(s/3600))+":"+pad2(Math.floor(s%3600/60))+":"+pad2(s%60); };
+const tOf = ms => { const d=new Date(ms); return pad2(d.getHours())+":"+pad2(d.getMinutes())+":"+pad2(d.getSeconds()); };
+let selId=null; const liveBars=[];
+const selRec = () => recItems.find(x=>x.id===selId) || null;
+function hashBars(id,n){ let h=0; for(const ch of id) h=(h*31+ch.charCodeAt(0))|0; const r=()=>{h=(h*1103515245+12345)|0; return ((h>>>8)&0xffff)/65535};
+  const a=[]; let env=.5; for(let i=0;i<n;i++){ env+= (r()-.5)*.35; env=Math.max(.15,Math.min(1,env)); a.push(Math.max(.08,env*(.45+.55*r()))); } return a; }
+function drawWave(){
+  const cv=$("lvrWave"); if(!cv||!cv.offsetParent) return; const dpr=Math.min(2,devicePixelRatio||1), W=cv.clientWidth, H=cv.clientHeight;
+  if(cv.width!==Math.round(W*dpr)){ cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); }
+  const c=cv.getContext("2d"); c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,W,H);
+  const step=W<500?9:12.5, bw=Math.max(3,step*.46), n=Math.floor(W/step), mid=H/2; let bars, prog;
+  if(REC.on){ bars=liveBars.slice(-n); while(bars.length<n) bars.unshift(.06); prog=1; }
+  else { const m=selRec(); bars=m?hashBars(m.id,n):Array(n).fill(.06); const au=$("recAudio"); const dd=isFinite(au.duration)&&au.duration>0?au.duration:(m?m.dur:0); prog = m&&playingId===m.id&&dd ? Math.min(1,au.currentTime/dd) : (m?1:0); }
+  for(let i=0;i<n;i++){ const h=Math.max(3,bars[i]*H*.92); c.fillStyle = i/n<=prog ? (REC.on?"#ff8a7a":"#8fe3d4") : "#3d5560";
+    const x=i*step+(step-bw)/2; c.beginPath(); c.roundRect ? c.roundRect(x,mid-h/2,bw,h,bw/2) : c.rect(x,mid-h/2,bw,h); c.fill(); }
+}
+addEventListener("resize",()=>drawWave());
+$("lvrWave").addEventListener("click",e=>{ const m=selRec(), au=$("recAudio"); if(REC.on||!m||playingId!==m.id) return; const dd=isFinite(au.duration)&&au.duration>0?au.duration:m.dur; if(!dd) return; const r=e.currentTarget.getBoundingClientRect(); au.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*dd; drawWave(); });
+setInterval(()=>{ if(REC.on){ liveBars.push(Math.max(.1,Math.min(1,(playing?LV.v:.35+Math.random()*.45)*(.7+Math.random()*.5)))); if(liveBars.length>400) liveBars.splice(0,100); renderLVR(); drawWave(); } else if(playingId) drawWave(); },250);
+function renderLVR(){
+  if(!$("lvrLen")) return; const m=selRec(), on=REC.on, au=$("recAudio");
+  $("lvrSt").classList.toggle("on",on); $("lvrSt").lastChild.textContent=t(on?"recLive":"recReady");
+  $("lvrFrom").textContent="Triple A FM 88.5 · "+t("live");
+  if(on){ const secs=(Date.now()-REC.t0)/1000; $("lvrLen").textContent=hms3(secs); $("lvrS").textContent=tOf(REC.t0); $("lvrE").textContent="--:--:--";
+    $("lvrDate").textContent=fmtD(new Date(REC.t0),{day:"numeric",month:"long",year:"numeric"}); $("lvrSize").textContent=mb(REC.bytes); }
+  else if(m){ $("lvrLen").textContent=hms3(playingId===m.id&&!au.paused?au.currentTime:m.dur); $("lvrS").textContent=tOf(m.t0); $("lvrE").textContent=tOf(m.t0+m.dur*1000);
+    $("lvrDate").textContent=fmtD(new Date(m.t0),{day:"numeric",month:"long",year:"numeric"}); $("lvrSize").textContent=mb(m.size); }
+  else { $("lvrLen").textContent="00:00:00"; $("lvrS").textContent=$("lvrE").textContent="--:--:--"; $("lvrDate").textContent="–"; $("lvrSize").textContent="–"; }
+  const pl = m && playingId===m.id && !au.paused;
+  $("lvrPlayT").textContent=t(pl?"pauseRec":"playRec"); $("lvrPlayI").innerHTML = pl?'<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>':'<path d="M8 5v14l11-7z"/>';
+  ["lvrPlay","lvrRen","lvrDl","lvrDel"].forEach(id=>$(id).disabled=!m||on);
+  $("lvrDl").hidden=!ALLOW_DOWNLOAD;
+  $("lvrDel").textContent = delArm&&m&&delArm===m.id ? t("delSure") : t("del");
+}
+async function playSel(){ const m=selRec(); if(!m) return; const au=$("recAudio");
+  if(playingId===m.id){ au.paused?au.play().catch(()=>{}):au.pause(); return; }
+  if(want) stop();
+  if(curURL) URL.revokeObjectURL(curURL); curURL=URL.createObjectURL(await blobOf(m)); playingId=m.id; au.src=curURL; au.play().catch(()=>{}); renderRecList(); }
+$("lvrPlay").onclick=playSel;
+$("lvrRen").onclick=()=>{ const m=selRec(); if(!m) return; editId=m.id; $("lvrRenBox").hidden=false; const i=$("renIn"); i.value=m.title; i.focus(); i.select(); };
+$("renIn").onkeydown=ev=>{ if(ev.key==="Enter") saveRename(); if(ev.key==="Escape"){ editId=null; $("lvrRenBox").hidden=true; } };
+$("lvrRenSave").onclick=()=>saveRename();
+$("lvrDl").onclick=async()=>{ const m=selRec(); if(!m) return; const u=URL.createObjectURL(await blobOf(m)); const a=document.createElement("a");
+  a.href=u; a.download=m.title.replace(/[^A-Za-z0-9 _.-]+/g,"").replace(/\s+/g,"_").replace(/_+/g,"_")+"."+extOf(m.mime); document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),60000); };
+$("lvrDel").onclick=async()=>{ const m=selRec(); if(!m) return; const id=m.id, au=$("recAudio");
+  if(delArm!==id){ delArm=id; renderLVR(); setTimeout(()=>{ if(delArm===id){ delArm=null; renderLVR(); } },3500); return; }
+  delArm=null; if(playingId===id){ au.pause(); au.removeAttribute("src"); playingId=null; }
+  for(let i=0;i<m.parts;i++) await RDB.delPart(id+":"+i).catch(()=>{}); await RDB.delMeta(id).catch(()=>{}); selId=null; renderRecList(); };
+
 /* ================= BOOT ================= */
-const loginGlobe=makeGlobe($("gLogin"),{scale:.44,scaleL:.42,x:.5,xL:.3,y:.5,label:true});
-const heroGlobe=makeGlobe($("gHero"),{scale:.4,y:.36,label:true});
+const loginGlobe=makeGlobe($("gLogin"),{scale:.44,scaleL:.42,x:.5,xL:.3,y:.5,label:true,lux:true});
+const heroGlobe={start(){},stop(){},resize(){}};   // v7: dashboard inatumia simple recorder badala ya globe
 const miniMap=makeMap($("mapMini"),{});
 const bigMap=makeMap($("mapBig"),{labels:true,pick});
-applyLang(); loginGlobe.start();
+window.__T={get playing(){return playing},LV,REC,get recItems(){return recItems},get playingId(){return playingId},audio,get want(){return want}};   // kwa majaribio tu
+applyLang(); renderClocks(true); loginGlobe.start();
 loadAds().then(()=>renderAds(true));
 addEventListener("beforeinstallprompt",e=>{e.preventDefault()});
 if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
