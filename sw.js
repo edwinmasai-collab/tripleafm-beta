@@ -2,8 +2,8 @@
 // intro/waves videos are kept after the first full download so the app opens fast next time.
 const CACHE = "tripleafm-v7";
 const MEDIA = "tripleafm-media-v7";
-const SHELL = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "lame.min.js",
-  "rec_wide.jpg", "rec_sq.jpg", "clock.webp", "hud.jpg", "ic_waves.jpg", "ic_vocal.jpg", "ic_podcast.jpg",
+const SHELL = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "icon-maskable-192.png", "icon-maskable-512.png", "lame.min.js",
+  "rec_wide.jpg", "rec_sq.jpg", "clock.webp", "rk_mic.jpg", "ic_waves.jpg", "ic_vocal.jpg", "ic_podcast.jpg",
   "ic_voice.jpg", "ic_insta.jpg", "ic_book.jpg", "intro_p_poster.jpg", "intro_l_poster.jpg"];
 
 self.addEventListener("install", e => {
